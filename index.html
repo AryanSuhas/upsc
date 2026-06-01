@@ -390,9 +390,33 @@ let noteOpen=false;
 function loadTimerState(){
   const saved=getTimers();
   TASKS.forEach(t=>{
-    const s=saved[t.id]||{elapsed:0,running:false};
-    timerState[t.id]={elapsed:s.elapsed||0,running:false}; // never restore running (page reload)
+    const s=saved[t.id]||{elapsed:0,running:false,startedAt:null};
+    // KEY FIX: if it was running when page closed, calculate elapsed from startedAt timestamp
+    if(s.running && s.startedAt){
+      const extraElapsed=Math.floor((Date.now()-s.startedAt)/1000);
+      timerState[t.id]={elapsed:(s.elapsed||0)+extraElapsed, running:true, startedAt:Date.now()};
+    } else {
+      timerState[t.id]={elapsed:s.elapsed||0, running:false, startedAt:null};
+    }
   });
+  // restart interval if any timer was running
+  const anyRunning=TASKS.some(t=>timerState[t.id]&&timerState[t.id].running);
+  if(anyRunning){
+    if(timerInterval)clearInterval(timerInterval);
+    timerInterval=setInterval(tickTimers,1000);
+  }
+}
+
+function persistTimers(){
+  const toSave={};
+  TASKS.forEach(t=>{
+    toSave[t.id]={
+      elapsed:timerState[t.id].elapsed,
+      running:timerState[t.id].running,
+      startedAt:timerState[t.id].startedAt||null
+    };
+  });
+  saveTimers(toSave);
 }
 
 function startTimer(taskId){
@@ -404,6 +428,7 @@ function startTimer(taskId){
   });
   timerState[taskId].running=true;
   timerState[taskId].startedAt=Date.now();
+  persistTimers(); // save running state immediately
   if(timerInterval)clearInterval(timerInterval);
   timerInterval=setInterval(tickTimers,1000);
   renderToday();
@@ -414,11 +439,8 @@ function stopTimer(taskId){
   const elapsed=Math.floor((Date.now()-timerState[taskId].startedAt)/1000);
   timerState[taskId].elapsed+=elapsed;
   timerState[taskId].running=false;
-  // save
-  const saved=getTimers();
-  TASKS.forEach(t=>{saved[t.id]={elapsed:timerState[t.id].elapsed,running:false}});
-  saveTimers(saved);
-  // check if no timers running
+  timerState[taskId].startedAt=null;
+  persistTimers();
   const anyRunning=TASKS.some(t=>timerState[t.id]&&timerState[t.id].running);
   if(!anyRunning&&timerInterval){clearInterval(timerInterval);timerInterval=null;}
   renderToday();
@@ -427,14 +449,12 @@ function stopTimer(taskId){
 function resetTimer(taskId){
   stopTimer(taskId);
   timerState[taskId].elapsed=0;
-  const saved=getTimers();
-  if(saved[taskId])saved[taskId].elapsed=0;
-  saveTimers(saved);
+  timerState[taskId].startedAt=null;
+  persistTimers();
   renderToday();
 }
 
 function tickTimers(){
-  // just re-render time displays
   TASKS.forEach(t=>{
     const el=document.getElementById("timer-"+t.id);
     if(el&&timerState[t.id]&&timerState[t.id].running){
@@ -442,6 +462,7 @@ function tickTimers(){
       el.textContent=formatTime(live);
     }
   });
+  persistTimers(); // save every second so background kill doesn't lose data
   updateSummary();
 }
 
@@ -734,6 +755,14 @@ function init(){
   renderCalendar();
   renderProgress();
 }
+// Save timer when app goes to background
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden) persistTimers();
+});
+// Save before page unload
+window.addEventListener("pagehide", () => persistTimers());
+window.addEventListener("beforeunload", () => persistTimers());
+
 init();
 </script>
 </body>

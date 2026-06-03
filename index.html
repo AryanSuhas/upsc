@@ -12,23 +12,11 @@
 <title>UPSC 2027 Tracker</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --saffron:#FF6B1A;--navy:#0D2B55;--gold:#D4A017;
-  --green:#2E7D32;--card:rgba(255,255,255,0.05);
-  --border:rgba(255,255,255,0.1);--muted:rgba(255,255,255,0.45);
-}
+:root{--saffron:#FF6B1A;--navy:#0D2B55;--gold:#D4A017;--green:#2E7D32;--card:rgba(255,255,255,0.05);--border:rgba(255,255,255,0.1);--muted:rgba(255,255,255,0.45)}
 html,body{height:100%;overflow:hidden;background:var(--navy)}
-body{
-  font-family:'Georgia',serif;color:#fff;
-  background:linear-gradient(160deg,#0D2B55 0%,#1a3a6e 45%,#0a1f3d 100%);
-  display:flex;flex-direction:column;max-width:430px;margin:0 auto;
-}
-body::before{content:'';position:fixed;top:-80px;right:-80px;width:220px;height:220px;
-  border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,.18) 0%,transparent 70%);pointer-events:none;z-index:0}
-body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height:180px;
-  border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,.14) 0%,transparent 70%);pointer-events:none;z-index:0}
-
-/* HEADER */
+body{font-family:'Georgia',serif;color:#fff;background:linear-gradient(160deg,#0D2B55 0%,#1a3a6e 45%,#0a1f3d 100%);display:flex;flex-direction:column;max-width:430px;margin:0 auto}
+body::before{content:'';position:fixed;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,.18) 0%,transparent 70%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,.14) 0%,transparent 70%);pointer-events:none;z-index:0}
 #header{padding:16px 18px 11px;z-index:10;background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,107,26,0.2);flex-shrink:0}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start}
 .htag{font-size:10px;color:var(--saffron);font-weight:bold;letter-spacing:3px;margin-bottom:2px}
@@ -39,83 +27,47 @@ body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height
 .ring-inner{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
 .ring-label{font-size:9px;color:var(--muted);margin-top:2px}
 .motivation{margin-top:9px;background:linear-gradient(90deg,rgba(255,107,26,.15),transparent);border-left:3px solid var(--saffron);padding:6px 11px;border-radius:0 8px 8px 0;font-size:11px;font-style:italic;color:rgba(255,255,255,.8);line-height:1.4}
-
-/* TABS */
 #tabs{display:flex;gap:5px;padding:7px 8px;background:rgba(0,0,0,.3);flex-shrink:0;z-index:10}
 .tab-btn{flex:1;padding:8px 2px;background:transparent;border:none;border-radius:10px;color:var(--muted);font-size:11px;font-weight:bold;cursor:pointer;font-family:'Georgia',serif;transition:all .2s}
 .tab-btn.active{background:var(--saffron);color:#fff}
-
-/* SCROLL */
 #content{flex:1;overflow-y:auto;overflow-x:hidden;padding:13px 14px 40px;z-index:5;-webkit-overflow-scrolling:touch}
-.pane{display:none}
-.pane.active{display:block}
-
-/* LABELS */
+.pane{display:none}.pane.active{display:block}
 .sec-label{font-size:10px;color:var(--gold);font-weight:bold;letter-spacing:2px;margin-bottom:8px;margin-top:4px}
 .day-badge{display:inline-block;padding:4px 13px;border-radius:20px;font-size:10px;font-weight:bold;letter-spacing:1px;margin-bottom:11px;border:1px solid}
-
-/* TASK CARD — topic + timer combined */
-.task-card{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:14px;padding:12px 13px;margin-bottom:9px;
-  transition:all .2s;
-}
+.task-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 13px;margin-bottom:9px;transition:all .2s}
 .task-card.done{background:rgba(255,107,26,.08);border-color:rgba(255,107,26,.4)}
 .task-card.running{background:rgba(212,160,23,.08);border-color:rgba(212,160,23,.5);box-shadow:0 0 12px rgba(212,160,23,.15)}
-
 .tc-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .tc-check{width:22px;height:22px;border-radius:6px;flex-shrink:0;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;transition:all .2s}
 .task-card.done .tc-check{background:var(--saffron);border-color:var(--saffron)}
 .tc-icon{font-size:16px;flex-shrink:0}
 .tc-info{flex:1;min-width:0}
 .tc-label{font-size:13px;font-weight:bold}
-.tc-topic{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;line-height:1.4;word-break:break-word}
+.tc-topic{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px;line-height:1.5;word-break:break-word}
 .task-card.done .tc-label,.task-card.done .tc-topic{opacity:.45;text-decoration:line-through}
-
-/* TIMER ROW */
 .timer-row{display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
 .timer-display{font-size:18px;font-weight:bold;font-family:'Courier New',monospace;color:var(--gold);min-width:72px}
 .task-card.running .timer-display{color:#FFD54F}
 .target-info{flex:1;font-size:10px;color:var(--muted)}
 .target-val{color:rgba(255,255,255,.7);font-size:11px}
-.timer-btn{
-  padding:6px 14px;border-radius:20px;border:none;font-size:12px;font-weight:bold;
-  cursor:pointer;font-family:'Georgia',serif;transition:all .2s;flex-shrink:0;
-}
+.timer-btn{padding:6px 14px;border-radius:20px;border:none;font-size:12px;font-weight:bold;cursor:pointer;font-family:'Georgia',serif;transition:all .2s;flex-shrink:0}
 .timer-btn.start{background:var(--saffron);color:#fff}
 .timer-btn.stop{background:var(--gold);color:#000}
 .timer-btn.reset{background:rgba(255,255,255,.1);color:var(--muted);font-size:10px;padding:6px 10px}
-
-/* MINI PROGRESS BAR */
 .mini-bar-wrap{height:3px;background:rgba(255,255,255,.1);border-radius:99px;margin-top:5px;overflow:hidden}
 .mini-bar{height:100%;border-radius:99px;transition:width .5s}
-
-/* DAILY SUMMARY */
 .summary-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:12px}
 .summary-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
 .summary-row:last-child{border:none}
-.s-label{color:var(--muted)}
-.s-val{font-weight:bold;color:var(--saffron)}
-.s-target{font-size:10px;color:var(--muted);margin-left:4px}
-
-/* NOTE */
+.s-label{color:var(--muted)}.s-val{font-weight:bold;color:var(--saffron)}.s-target{font-size:10px;color:var(--muted);margin-left:4px}
 .note-toggle{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 13px;color:var(--muted);font-size:12px;cursor:pointer;font-family:'Georgia',serif;margin-bottom:7px}
 #noteArea{width:100%;min-height:80px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:11px;color:#fff;font-size:12px;font-family:'Georgia',serif;resize:vertical;display:none}
-
-/* GOALS EDITOR */
 .goals-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:12px}
 .goal-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .goal-row:last-child{margin-bottom:0}
-.goal-icon{font-size:15px;flex-shrink:0}
-.goal-label{flex:1;font-size:13px}
-.goal-input{
-  width:60px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-  border-radius:8px;padding:5px 8px;color:#fff;font-size:13px;
-  font-family:'Georgia',serif;text-align:center;
-}
+.goal-icon{font-size:15px;flex-shrink:0}.goal-label{flex:1;font-size:13px}
+.goal-input{width:60px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 8px;color:#fff;font-size:13px;font-family:'Georgia',serif;text-align:center}
 .goal-unit{font-size:11px;color:var(--muted);flex-shrink:0}
-
-/* CALENDAR */
 .month-nav{display:flex;align-items:center;gap:8px;margin-bottom:13px}
 .nav-btn{background:rgba(255,255,255,.1);border:none;color:#fff;border-radius:8px;padding:6px 13px;font-size:16px;cursor:pointer}
 .month-title{flex:1;text-align:center;font-weight:bold;font-size:15px}
@@ -123,29 +75,21 @@ body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal-head{text-align:center;font-size:9px;color:rgba(255,255,255,.3);padding:3px 0}
 .cal-day{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;transition:all .15s}
-.cal-day.study{background:rgba(255,107,26,.25)}
-.cal-day.revision{background:rgba(212,160,23,.35)}
-.cal-day.rest{background:rgba(46,125,50,.4)}
-.cal-day.today{background:var(--saffron);font-weight:bold;box-shadow:0 0 10px rgba(255,107,26,.5)}
-.cal-day.future{opacity:.4}
+.cal-day.study{background:rgba(255,107,26,.25)}.cal-day.revision{background:rgba(212,160,23,.35)}.cal-day.rest{background:rgba(46,125,50,.4)}
+.cal-day.today{background:var(--saffron);font-weight:bold;box-shadow:0 0 10px rgba(255,107,26,.5)}.cal-day.future{opacity:.4}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
 .legend-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
 .legend-dot{width:11px;height:11px;border-radius:3px;flex-shrink:0}
-
-/* DAY DETAIL */
 #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
-#dayDetail{display:none;position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:linear-gradient(180deg,#1a3a6e,#0D2B55);border-top:2px solid var(--saffron);border-radius:18px 18px 0 0;padding:16px 18px 34px;z-index:100;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
-.detail-title{font-size:14px;font-weight:bold;margin-bottom:12px;display:flex;justify-content:space-between}
+#dayDetail{display:none;position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:linear-gradient(180deg,#1a3a6e,#0D2B55);border-top:2px solid var(--saffron);border-radius:18px 18px 0 0;padding:16px 18px 34px;z-index:100;box-shadow:0 -8px 40px rgba(0,0,0,.5);max-height:80vh;overflow-y:auto}
+.detail-title{font-size:14px;font-weight:bold;margin-bottom:12px;display:flex;justify-content:space-between;position:sticky;top:0;background:linear-gradient(180deg,#1a3a6e,#1a3a6e);padding-bottom:8px}
 .close-btn{background:transparent;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
-.detail-row{font-size:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);line-height:1.5}
-.detail-lbl{color:var(--gold);font-size:9px;font-weight:bold;letter-spacing:1px;margin-bottom:2px}
-
-/* PROGRESS */
+.detail-row{font-size:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);line-height:1.6}
+.detail-lbl{color:var(--gold);font-size:9px;font-weight:bold;letter-spacing:1px;margin-bottom:3px}
 .prog-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:11px}
 .stat-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .stat-row:last-child{border:none}
-.stat-lbl{font-size:12px}.stat-sub{font-size:9px;color:var(--muted);margin-top:1px}
-.stat-val{font-size:20px;font-weight:bold;color:var(--saffron)}
+.stat-lbl{font-size:12px}.stat-sub{font-size:9px;color:var(--muted);margin-top:1px}.stat-val{font-size:20px;font-weight:bold;color:var(--saffron)}
 .month-item{display:flex;align-items:center;gap:10px;padding:9px 13px;margin-bottom:5px;background:var(--card);border:1px solid var(--border);border-radius:10px}
 .month-item.active{background:rgba(255,107,26,.12);border-color:var(--saffron)}
 .month-circle{width:27px;height:27px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold}
@@ -157,7 +101,6 @@ body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height
 </style>
 </head>
 <body>
-
 <div id="header">
   <div class="hrow">
     <div>
@@ -166,25 +109,19 @@ body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height
       <div class="hdate" id="hdate"></div>
     </div>
     <div class="ring-wrap">
-      <div class="ring" id="ring">
-        <div class="ring-inner" id="ringPct">0%</div>
-      </div>
+      <div class="ring" id="ring"><div class="ring-inner" id="ringPct">0%</div></div>
       <div class="ring-label">today</div>
     </div>
   </div>
   <div class="motivation" id="motivation"></div>
 </div>
-
 <div id="tabs">
   <button class="tab-btn active" onclick="showTab('today',this)">☀️ Today</button>
   <button class="tab-btn" onclick="showTab('plan',this)">📅 Plan</button>
   <button class="tab-btn" onclick="showTab('goals',this)">🎯 Goals</button>
   <button class="tab-btn" onclick="showTab('progress',this)">📊 Stats</button>
 </div>
-
 <div id="content">
-
-  <!-- TODAY -->
   <div class="pane active" id="pane-today">
     <div id="dayBadge" class="day-badge"></div>
     <div class="sec-label">TODAY'S TASKS &amp; TIMERS</div>
@@ -194,8 +131,6 @@ body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height
     <button class="note-toggle" onclick="toggleNote()">▶ Notes &amp; Errors</button>
     <textarea id="noteArea" placeholder="Note errors, doubts, key facts..." oninput="saveNote()"></textarea>
   </div>
-
-  <!-- PLAN -->
   <div class="pane" id="pane-plan">
     <div class="month-nav">
       <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
@@ -212,21 +147,28 @@ body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height
       <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Revision</div>
       <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Rest</div>
     </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px;text-align:center">Tap any day to see exact topics</div>
   </div>
-
-  <!-- GOALS -->
   <div class="pane" id="pane-goals">
+    <div class="sec-label">⚙️ STUDY START DATE</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.6">Set your actual Day 1. If you started June 1 but today is June 3, the app shows Plan Day 3 topics automatically.</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <span style="font-size:13px;flex:1">Your Day 1 (Plan Start)</span>
+        <input type="date" id="startDateInput" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 10px;color:#fff;font-size:13px;font-family:'Georgia',serif">
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px" id="currentDayInfo"></div>
+      <button onclick="saveStartDate()" style="width:100%;padding:10px;background:var(--navy);border:1px solid var(--saffron);border-radius:10px;color:var(--saffron);font-size:13px;font-weight:bold;cursor:pointer;font-family:'Georgia',serif">Set Start Date ✓</button>
+      <div id="startDateSaved" style="text-align:center;color:#4CAF50;font-size:12px;margin-top:6px;display:none">✓ Start date saved!</div>
+    </div>
     <div class="sec-label">SET DAILY TARGET HOURS</div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.5">Set how many hours you want to spend on each subject daily. The timer in Today tab tracks your actual time.</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.5">Set how many hours per subject daily. Timer tracks actual time.</div>
     <div class="goals-card" id="goalsEditor"></div>
     <button onclick="saveGoals()" style="width:100%;padding:13px;background:var(--saffron);border:none;border-radius:12px;color:#fff;font-size:14px;font-weight:bold;cursor:pointer;font-family:'Georgia',serif;margin-top:4px">Save Goals ✓</button>
     <div id="goalsSaved" style="text-align:center;color:#4CAF50;font-size:12px;margin-top:8px;display:none">✓ Goals saved!</div>
-
     <div class="sec-label" style="margin-top:18px">TODAY'S PROGRESS VS TARGET</div>
     <div id="goalsProgress"></div>
   </div>
-
-  <!-- STATS -->
   <div class="pane" id="pane-progress">
     <div class="sec-label">JOURNEY OVERVIEW</div>
     <div class="prog-card">
@@ -257,7 +199,6 @@ body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height
     </div>
   </div>
 </div>
-
 <div id="overlay" onclick="closeDetail()"></div>
 <div id="dayDetail">
   <div class="detail-title"><span id="detailTitle"></span><button class="close-btn" onclick="closeDetail()">×</button></div>
@@ -265,101 +206,473 @@ body::after{content:'';position:fixed;bottom:-60px;left:-60px;width:180px;height
 </div>
 
 <script>
-// ── PWA MANIFEST ──────────────────────────────────────────────────────────
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("/sw.js").catch(()=>{});
-}
+// ── EXACT DAILY PLAN FROM PDF ─────────────────────────────────────────────
+const DAILY_PLAN = {
+"June 2026":[
+  {gs:"GS1 · Ancient India: Pre-History (Paleolithic/Mesolithic/Neolithic), Harappan Civilization — Town Planning, Trade, Seals, Decline",ee:"EE Paper 1 · Circuit Theory: Network Graphs, KCL, KVL, Nodal & Mesh Analysis",ssc:"CGL Tier 1: Reasoning — Analogy, Classification, Series, Coding-Decoding (50 Qs)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Ancient India: Vedic Age (Rig + Later Vedic — Society, Economy, Polity), Mahajanapadas, Rise of Magadha",ee:"EE Paper 1 · Circuit Theory: Transient Analysis RL/RC/RLC, AC Steady-State, Resonance",ssc:"CGL Tier 1: Reasoning — Blood Relations, Direction Test, Puzzle (50 Qs)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Ancient India: Buddhism & Jainism (Teachings, Sects, Spread), Mauryan Empire — Chandragupta→Ashoka, Administration, Dhamma",ee:"EE Paper 1 · Circuit Theory: Coupled Circuits, 3-Phase Balanced Circuits, Two-Port Networks",ssc:"CGL Tier 1: Quant — Number System, LCM/HCF, Divisibility Rules, Surds & Indices",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Ancient India: Post-Mauryan (Kushana, Satavahana, Sangam Age), Gupta Empire — Admin, Decimal System, Art, Literature, Science",ee:"EE Paper 1 · Signals & Systems: LTI Systems, Convolution, Impulse Response, Step Response",ssc:"CGL Tier 1: Quant — Ratio, Proportion, Mixture & Alligation, Partnership",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Ancient India: Post-Gupta (Harshavardhana, Chalukyas, Pallavas), Art & Architecture (Stupas, Temples, Caves), Science & Culture",ee:"EE Paper 1 · Signals & Systems: Fourier Transform, Laplace Transform, Z-Transform, Transfer Functions",ssc:"CGL Tier 1: Quant — Percentage, Profit-Loss, Discount, Marked Price",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · REVISION Ancient India — Speed Review Notes + ANSWER WRITING: 2 questions (Harappan Civilization & Mauryan Empire, 150 words each)",ee:"EE Paper 1 · Signals & Systems: Sampling Theorem, DFT, FFT, Discrete-Time Systems",ssc:"CGL Tier 1: Quant — Simple & Compound Interest, Time-Work, Pipes & Cisterns",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 · Ancient India PYQ Marathon — Last 10 Years UPSC Mains Questions (All Ancient History topics)",ee:"EE Paper 1 · Circuit Theory + Signals: Numerical Marathon — 20 mixed problems timed",ssc:"CGL Tier 1: FULL MOCK TEST #1 — 2 hrs, all 4 sections, analyse performance",writing:"PYQ Marathon — All topics, pattern analysis + 2 answers"},
+  {gs:"GS1 · Medieval India: Early Medieval Kingdoms — Pallavas, Chalukyas, Gurjara-Pratiharas, Rashtrakutas (Admin, Art, Culture)",ee:"EE Paper 1 · EM Theory: Maxwell's Equations, Wave Propagation in Unbounded Media",ssc:"CGL Tier 1: Quant — Speed-Distance-Time, Trains, Boats & Streams",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Medieval India: Delhi Sultanate — Slave Dynasty (Qutb-ud-din→Balban), Mongol Invasions, Administrative Innovations",ee:"EE Paper 1 · EM Theory: Boundary Conditions, Reflection & Refraction of Plane Waves",ssc:"CGL Tier 1: Quant — Mensuration 2D — Triangles, Circles, Quadrilaterals",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Medieval India: Delhi Sultanate — Khilji (Alauddin's Reforms), Tughlaq (Muhammad's Experiments), Sayyid, Lodi Dynasties",ee:"EE Paper 1 · EM Theory: Transmission Lines, Travelling/Standing Waves, Smith Chart, Impedance Matching",ssc:"CGL Tier 1: Quant — Mensuration 3D — Cylinder, Cone, Sphere, Frustum",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Medieval India: Vijayanagara Empire, Bahmani Kingdom, Other Regional Kingdoms (Rajput States, Bengal, Deccan Sultanates)",ee:"EE Paper 1 · Analog Electronics: Diode, BJT, JFET, MOSFET — Characteristics & Equivalent Circuits",ssc:"CGL Tier 1: English — Synonyms, Antonyms, Vocabulary (200 high-frequency words)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Medieval India: Bhakti Movement — Ramanuja, Kabir, Mirabai, Tukaram, Chaitanya, Shankaracharya + Philosophical Basis, Social Impact",ee:"EE Paper 1 · Analog Electronics: Amplifiers — Single/Multi-Stage, Differential, Power Amplifiers, Biasing, Current Mirror",ssc:"CGL Tier 1: English — Grammar: Error Spotting, Sentence Correction, Fill in Blanks",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Medieval India: Sufi Movement (Orders, Saints, Silsilas) + Medieval Art & Architecture (Temple Styles, Mosques, Tombs, Indo-Islamic Synthesis)",ee:"EE Paper 1 · Analog Electronics: OPAMP Applications, Active Filters, Sinusoidal Oscillators, Power Supplies",ssc:"CGL Tier 1: English — One-Word Substitution, Idioms & Phrases, Spotting Errors",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · REVISION Medieval India (Speed Review) + ANSWER WRITING: 3 Questions — Bhakti Movement, Delhi Sultanate Economy, Art & Architecture",ee:"EE Paper 1 · EM Theory + Analog Electronics: Full Revision + Mock Numericals (15 problems)",ssc:"CGL Tier 1: FULL MOCK TEST #2 — Target 120+/200, Detailed Analysis",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 · Mughal Empire: Babur & Humayun (Battles, Challenges) + Akbar — Administration, Revenue (Todar Mal), Rajput Policy, Din-i-Ilahi",ee:"EE Paper 1 · Digital Electronics: Boolean Algebra, Karnaugh Maps, Logic Gates, IC Families (DTL/TTL/ECL/CMOS)",ssc:"CGL GA: Ancient & Medieval Indian History — Key Events, Rulers, Battles",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Mughal Empire: Jahangir, Shah Jahan (Taj Mahal, Peacock Throne), Aurangzeb (Religious Policies, Expansion, Causes of Decline)",ee:"EE Paper 1 · Digital Electronics: Combinational Circuits — Arithmetic Circuits, MUX/DEMUX, Encoder/Decoder",ssc:"CGL GA: Modern Indian History — 1857, Freedom Struggle Key Events & Leaders",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Mughal Administration: Mansabdari System, Land Revenue (Dahsala), Art (Miniature Painting), Architecture, Literature (Persian/Hindi)",ee:"EE Paper 1 · Digital Electronics: Sequential Circuits — Latches, Flip-Flops, Counters, Shift Registers, FSM",ssc:"CGL GA: Indian Polity — Constitution Features, Fundamental Rights, Parliament Basics",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Post-Mughal: Maratha Empire — Shivaji (Admin, Revenue, Ashtapradhan), Peshwa Period, Maratha Confederacy, Panipat III, Decline",ee:"EE Paper 1 · Digital Electronics: ADC/DAC, Timers, Comparators, Semiconductor Memories, FPGA/PLD",ssc:"CGL GA: Indian Geography — Physical Features, Major Rivers, Mountain Ranges, Climate Basics",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Medieval India FULL REVISION — Culture Summary, Important Maps (Mughal, Vijayanagara, Delhi Sultanate territories), Art & Architecture Charts",ee:"EE Paper 1 · Digital Electronics: Full Revision + PYQ Numerical Practice (10 problems)",ssc:"CGL GA: Indian Economy — GDP, Inflation, Banking, Budget Key Terms",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS1 · ANSWER WRITING PRACTICE: Medieval History — 5 Questions, 250 words each, timed 90 mins (Mughal Admin, Maratha Rise, Bhakti-Sufi comparison)",ee:"EE Paper 1 · EE Ch 1–4 Speed Numerical Test — 20 problems, 60 mins",ssc:"CGL GA: Science & Technology — Physics, Chemistry, Biology Key Concepts",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 · World History: Renaissance, Protestant Reformation, Scientific Revolution, Age of Exploration & Colonization (15th–17th Century)",ee:"EE Paper 1 · Energy Conversion: DC Machines — Construction, Characteristics, Starting, Braking, Speed Control",ssc:"CGL Tier 1: Quant — Algebra, Linear Equations, Quadratic Equations, Polynomials",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · World History: American War of Independence (1775–83), French Revolution (1789) — Causes, Events, Declaration, Impact on World",ee:"EE Paper 1 · Energy Conversion: Transformers — Principles, Phasor Diagrams, Regulation, Efficiency, 3-Phase Connections",ssc:"CGL Tier 1: Quant — Trigonometry — Ratios, Identities, Heights & Distances",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · World History: Industrial Revolution (Causes, Impact), Rise of Nationalism, Unification of Italy (Garibaldi/Cavour) & Germany (Bismarck)",ee:"EE Paper 1 · Energy Conversion: 3-Phase Induction Machines — Theory, Characteristics, Speed Control Methods",ssc:"CGL Tier 1: Quant — Geometry — Lines, Angles, Triangles, Circles, Coordinate Geometry",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · World History: World War I — Alliance System, Causes, Major Battles, Treaty of Versailles + Russian Revolution (1917) — Bolsheviks, Lenin",ee:"EE Paper 1 · Power Electronics: Semiconductor Devices (Thyristor, Triac, GTO, IGBT, MOSFET), Phase-Controlled Rectifiers",ssc:"CGL Tier 1: Quant — Data Interpretation — Bar, Pie, Line Charts, Tables (20 DI sets)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · World History: Rise of Fascism (Mussolini, Hitler), World War II — Causes, Key Battles, Holocaust, Atomic Bombs, Yalta/Potsdam",ee:"EE Paper 1 · Power Electronics: Bridge Converters, AC Voltage Controllers, Thyristor Choppers, DC-DC Converters",ssc:"CGL Tier 1: Reasoning — Complex Puzzles, Seating Arrangement (Matrix, Circular, Linear)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · World History: Cold War — Truman Doctrine, Marshall Plan, NATO, Korean War, Vietnam War, Cuban Missile Crisis, Space Race, SALT Treaties",ee:"EE Paper 1 · Power Electronics: Switch-Mode Inverters, Variable Speed Drives (AC & DC Motor Drives)",ssc:"CGL Tier 1: Reasoning — Syllogism, Statement-Conclusion, Statement-Assumption, Course of Action",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · World History: Decolonization of Africa & Asia, Formation of UN, Non-Aligned Movement, Post-Cold War World, Contemporary Issues",ee:"EE Paper 1 · Analog Communication: Random Variables, Probability, Statistical Averages, Noise (AWGN, PSD)",ssc:"CGL Tier 1: Reasoning — Critical Reasoning, Cause-Effect, Venn Diagrams, Logical Sequence",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · ANSWER WRITING: World History — 5 Questions, 250 words each, timed 90 mins (WWI causes, Cold War impact, French Revolution consequences)",ee:"EE Paper 1 · Analog Communication: CW Modulation — DSB/SSB/AM Generation & Detection, Phase/FM Modulation",ssc:"CGL Tier 1: English — Reading Comprehension (5 passages, 30 mins timed)",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 · FULL REVISION: Ancient + Medieval + World History — Speed reading flash notes, important timelines, comparison charts",ee:"EE Paper 1 · Analog Communication: Superheterodyne Receivers, PLL, FM Stereo, SNR Calculations",ssc:"CGL Tier 1: English — Para Jumbles, Cloze Test (10 sets each), Sentence Improvement",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS1 · PYQ MARATHON: Last 10 Years UPSC Mains GS1 History Questions — All types (Ancient/Medieval/Modern/World History)",ee:"EE Paper 1 · EE PAPER 1 FULL MOCK TEST — 250 marks, 3 hours timed, exam conditions",ssc:"CGL Tier 1: FULL MOCK TEST #3 — Target 140+/200, Full Analysis",writing:"PYQ Marathon — All topics, pattern analysis + 2 answers"},
+],
+"July 2026":[
+  {gs:"GS2 · Polity: Historical Background (Regulating Act 1773 → Indian Independence Act 1947), Constituent Assembly — Composition, Working",ee:"EE Paper 2 · Control Systems: Feedback Principles, Block Diagrams, Open/Closed-Loop, Signal Flow Graphs",ssc:"CGL Tier 1: Quant — Statistics — Mean, Median, Mode, Standard Deviation, Variance",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Features of Constitution (Written, Rigid/Flexible, Federal-Unitary, Parliamentary), Preamble — Objectives, Amendments",ee:"EE Paper 2 · Control Systems: LTI System Analysis, Routh-Hurwitz Stability Criterion, Steady-State Error",ssc:"CGL Tier 1: English — Para Jumbles, Cloze Test, Spot the Error (full practice)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Fundamental Rights — Art 12–35 (All 6 Rights detailed, Writs — Habeas Corpus/Mandamus/Certiorari/Quo Warranto/Prohibition, Exceptions, Case Laws)",ee:"EE Paper 2 · Control Systems: Root Locus Method, Bode Plots, Polar/Nyquist Plots",ssc:"CGL Tier 1: English — Active/Passive Voice, Direct/Indirect Narration (All tense types)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: DPSP (Art 36–51, Classification — Socialistic/Gandhian/Liberal), Fundamental Duties (Art 51A), FR vs DPSP Relationship",ee:"EE Paper 2 · Control Systems: Lead-Lag Compensator Design, PID Controllers, Ziegler-Nichols Method",ssc:"CGL Tier 1: Reasoning — Machine Input-Output, Data Sufficiency",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Amendment Procedure (Art 368), Basic Structure Doctrine (Kesavananda Bharati Case), Major Amendments (1st, 24th, 42nd, 44th, 73rd, 86th, 101st, 103rd, 104th)",ee:"EE Paper 2 · Control Systems: State Variable Representation, Controllability, Observability",ssc:"CGL GA: Current Affairs June — Government Launches, International Events, Awards",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Union Executive — President (Powers: Executive/Legislative/Judicial/Military/Emergency/Diplomatic), VP, PM, Council of Ministers (Collective Responsibility)",ee:"EE Paper 2 · Microprocessors: PC Organization, CPU Architecture, 8085/8086 Instruction Set, Register Diagrams",ssc:"CGL GA: International Organizations — UN (UNSC, UNGA, Agencies), WTO, IMF, World Bank, IAEA",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · ANSWER WRITING: Polity Constitution — 5 Questions, 250 words each, timed + GS2 PYQ Practice (Constitution-based Qs, 2010–2025)",ee:"EE Paper 2 · Microprocessors: Interrupts, Memory Interfacing, I/O Interfacing, Programmable Peripheral Devices (8255, 8254, 8251)",ssc:"CGL Tier 1: FULL MOCK TEST #4 — Target 145+/200, Detailed Analysis",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS2 · Polity: Parliament — Structure (LS/RS), Functions, Powers, Conduct of Business, Privilege, Anti-Defection Law (10th Schedule), Presiding Officers",ee:"EE Paper 2 · Measurement & Instrumentation: Error Analysis, Current/Voltage/Power Measurement, Bridges",ssc:"CGL Tier 1: Quant — Permutation, Combination, Probability (All Types)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: State Legislature (Vidhan Sabha, Vidhan Parishad) + State Executive (Governor — Discretionary Powers, CM, Cabinet) — Comparison with Union",ee:"EE Paper 2 · Measurement: Bridge Circuits (Wheatstone, Kelvin, Maxwell, Hay), Signal Conditioning, Instrumentation Amplifiers",ssc:"CGL Tier 1: Quant — Advanced Arithmetic — Mixed Problems (Ratio+Percentage+Profit)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Judiciary — SC/HC Structure, Jurisdiction (Original/Appellate/Advisory/Writ), Judicial Review, Judicial Activism, PIL, NJAC Controversy",ee:"EE Paper 2 · Measurement: Electronic Instruments — Multimeter, CRO, DVM, Spectrum Analyser, Q-Meter, Logic Analyser",ssc:"CGL Tier 1: Reasoning — Non-Verbal (Pattern Recognition, Mirror/Water Image, Figure Matrix)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Federal Structure — 7th Schedule (Union/State/Concurrent Lists), Legislative/Administrative/Financial Relations, Inter-State Bodies",ee:"EE Paper 2 · Measurement: Transducers — Thermocouple, LVDT, Strain Gauge, Piezoelectric, Hall Effect",ssc:"CGL GA: Environment & Ecology — Biodiversity, Conservation, Pollution Types, Climate Change Basics",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Centre-State Relations (Sarkaria, Punchhi, 2nd ARC Reports) + Emergency Provisions (Art 352, 356, 360) + Governor's Controversial Role",ee:"EE Paper 2 · Power Systems: Overhead Lines, Cables, Per-Unit System, Bus Admittance/Impedance Matrix, Load Flow",ssc:"CGL GA: Awards & Honours — Bharat Ratna, Padma Awards, Nobel, Oscar, Major Sports Awards",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Constitutional Bodies — EC, CAG, UPSC, Finance Commission, NCM, NCSC, NCST, AG (Powers, Composition, Independence Issues)",ee:"EE Paper 2 · Power Systems: Power Transfer, Voltage Control, Economic Operation of Power Systems",ssc:"CGL GA: Defence, Space & Nuclear — DRDO, ISRO, DAE — Key Achievements & Programs",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Statutory & Regulatory Bodies — NITI Aayog, RBI, SEBI, TRAI, CCI, NHRC, CIC, NGT, NHC, Lokpal/Lokayukta + Their Powers, Autonomy Issues",ee:"EE Paper 2 · Power Systems: Symmetrical Components, Fault Analysis (3-phase, L-G, L-L, L-L-G Faults), HVDC Links",ssc:"CGL Tier 1: FULL MOCK TEST #5 — Target 150+/200, Detailed Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Local Government — 73rd (Panchayati Raj) & 74th Amendment (Urban Bodies), Powers Devolution, 12th Schedule, Challenges",ee:"EE Paper 2 · Power System Protection: Overcurrent, Differential, Distance Protection Principles",ssc:"CGL Tier 2: Quant — Arithmetic Start — Number System, Ratio, Percentage, Profit-Loss",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Polity: Representation of People's Act — Key Provisions, Electoral Rolls, Disqualification, Electoral Reforms, EVM+VVPAT, MCC, Anti-Defection",ee:"EE Paper 2 · Power System Protection: Solid-State & Numerical Relays, Circuit Breakers, DSP in Protection",ssc:"CGL Tier 2: Quant — Algebra — Equations, Inequalities, Functions",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Governance: Good Governance (7 Pillars), Barriers to Good Governance + E-Governance — Models (G2C, G2B, G2G), Digital India Applications, Limitations",ee:"EE Paper 2 · Digital Communication: PCM, DPCM, Delta Modulation, Quantization Noise",ssc:"CGL Tier 2: Quant — Trigonometry — Complete Chapter with Applications",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Governance: RTI Act (Key Sections, PIOs, Appellate Authority, Exemptions, Issues) + Social Audit, Citizen Charter, Sevottam Framework",ee:"EE Paper 2 · Digital Communication: Digital Modulation — ASK, PSK, FSK, BPSK, QPSK, QAM",ssc:"CGL Tier 2: Quant — Geometry — Triangles, Circles, Quadrilaterals (Proofs + Problems)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Governance: NGOs (Types, Roles, Issues — FCRA, Accreditation), SHGs (Models, Kudumbashree, MAVAM), Cooperatives, Societies",ee:"EE Paper 2 · Digital Communication: Error Control Coding — Linear Block Codes, Hamming, Convolutional Codes",ssc:"CGL GA: Current Affairs July + Budget/Economic Policy updates",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Governance: Civil Services — Role (Advisory, Institutional, Administrative), Ailments (Politicization, Red Tapism, Corruption), Reforms (ARC I & II), Lateral Entry",ee:"EE Paper 2 · Digital Communication: Data Networks, OSI 7-Layer Architecture, TCP/IP, Source Coding, Information Theory",ssc:"CGL GA: Indian Economy — Monetary Policy, Inflation, MSME, Export-Import Policy",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · ANSWER WRITING: Governance — 5 Questions, 250 words each, timed + PYQ on Polity + Governance (2010–2025)",ee:"EE Paper 2 · Ch 1–4 FULL REVISION: Control Systems + Microprocessors + Measurement + Power Systems",ssc:"CGL Tier 1: FULL MOCK TEST #6 — Target 155+/200, Detailed Analysis",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS2 · Social Justice: SC/ST Welfare — Protection of Civil Rights Act, SC/ST Atrocities Act, NCSC, NCST, Sub-Plan (now TSP/SCSP), Forest Rights Act",ee:"EE Paper 2 · EE PAPER 2 FULL MOCK TEST — 250 marks, 3 hrs, exam conditions",ssc:"CGL Tier 2: Quant — Mensuration — 2D & 3D (Complete Chapter)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Social Justice: Minorities (NCM, Sachar Committee, Ranganath Misra Report) + Disabled (RPWD Act 2016, ADIP Scheme) + Elderly (Maintenance Act)",ee:"EE Paper 2 · EE Paper 2 Mock ANALYSIS — Weak Topics Identification, Formula Strengthening",ssc:"CGL Tier 2: Quant — Data Interpretation — Advanced Caselet DI, Mixed DI Sets",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Social Justice: Women & Children — POCSO, DV Act, Dowry Act, Child Marriage Act, Maternity Benefit Act, CARA, PNDT, ASHA, Gender Budgeting",ee:"EE Paper 2 · EE PAPER 1 FULL MOCK TEST — 250 marks, 3 hrs, exam conditions",ssc:"CGL Tier 2: English — Comprehension, Error Spotting (Advanced Level)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Social Justice: Health — NHM, Universal Health Coverage, PM-JAY (Ayushman Bharat), Health Infrastructure Gaps, AMR, NHP 2017, Maternal & Child Health",ee:"EE Paper 2 · EE Paper 1 Mock ANALYSIS — Formula Strengthening, Pattern Notes",ssc:"CGL Tier 2: English — Grammar, Synonyms/Antonyms, Idioms & Phrases (Advanced)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · Social Justice: Education — RTE Act (Provisions, Issues), NEP 2020 (Key Changes, Implementation), ASER Reports, Higher Education Challenges",ee:"EE Paper 2 · EE COMBINED MOCK — Both Papers, Full Day (6 hrs), Exam Simulation",ssc:"CGL GA: All Sections Quick Revision — History+Polity+Geo+Economy+Science",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS2 · Social Justice: Poverty & Hunger — NFSM, Mid-Day Meal, MGNREGA, PM-GKAY, PDS (Objectives, Issues), SDGs, Global Hunger Index, Malnutrition",ee:"EE Paper 2 · EE Combined Mock ANALYSIS + Formula Sheet Preparation",ssc:"CGL Tier 1: FULL MOCK TEST #7 — Target 160+/200",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · ANSWER WRITING: Social Justice — 5 Questions, 250 words, timed + GS2 Social Justice PYQs (2010–2025)",ee:"EE Paper 2 · Numerical Marathon — 25 mixed EE problems, 90 mins timed",ssc:"CGL Tier 2: FULL MOCK TEST #1 — All Sections, Detailed Analysis",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS2 · IR: India's Neighbourhood Policy — Pakistan, China (Border Issues, Trade), Nepal, Bhutan, Bangladesh, Sri Lanka, Myanmar, Maldives, Afghanistan",ee:"EE Paper 2 · Numerical Marathon continued — 25 more problems",ssc:"CGL Tier 2: Quant — Statistics (Frequency Distributions, Measures of Central Tendency & Dispersion)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · IR: India's Relations with Major Powers — USA, Russia, Japan, EU + Central Asia, West Asia (Saudi, UAE, Iran), Africa Forum Summit, Latin America",ee:"EE Paper 2 · Weak Areas Round 1 — Identify Top 5 Weak Topics and Restudy (Paper 1 focus)",ssc:"CGL Tier 2: Quant — Advanced DI (Caselet DI, Missing Data DI)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · IR: Regional & Global Groupings — SAARC, BIMSTEC, SCO, BRICS+, G20, ASEAN+, QUAD, I2U2, RIC, IBSA, India-Africa, NATO's Role, UN Reforms",ee:"EE Paper 2 · Weak Areas Round 1 — Paper 2 focus (Control Systems, Power Systems weak chapters)",ssc:"CGL Tier 2: English — Advanced Comprehension, Active-Passive, Direct-Indirect",writing:"1 GS answer + notes update + error log"},
+],
+"August 2026":[
+  {gs:"GS2 · IR: Effect of Developed Country Policies on India (OBOR/BRI, US-China Trade War, OPEC decisions, SWIFT Sanctions) + Indian Diaspora",ee:"EE Paper 2 · PYQ Marathon — UPSC Papers 2011–2015 (Paper 1 focus — Circuit Theory, Signals)",ssc:"CGL Tier 2: English — Grammar (Advanced), Sentence Structure, Vocabulary Building",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · IR: Important International Institutions — UN System (UNSC Reform, UNGA, UN Agencies), WTO Disputes, IMF, World Bank (Structure, India's role)",ee:"EE Paper 2 · PYQ Marathon — UPSC Papers 2016–2020 (Paper 2 focus — Control, Power Systems)",ssc:"CGL GA: Current Affairs July + Key International Summits & Agreements",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS2 · FULL REVISION: Complete GS2 — Polity + Governance + Social Justice + IR (Speed Review of All Notes, Key Case Laws, Important Committees)",ee:"EE Paper 2 · PYQ Marathon — UPSC Papers 2021–2025 (Both Papers)",ssc:"CGL Tier 2: Statistics — Complete Chapter (Probability, Permutations, Combinations)",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS2 · ANSWER WRITING EXAM: Full GS2 Paper — 250 words/Q, 10 Questions, 3 hrs timed (UPSC Exam Format Simulation)",ee:"EE Paper 2 · All PYQ Analysis — Pattern Recognition, High-Weightage Topics List",ssc:"CGL Tier 2: FULL MOCK TEST #2 — All Sections, Target Score, Detailed Analysis",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS3 · Economy: Indian Economy Overview, Economic Planning History (FYP 1–12), NITI Aayog vs Planning Commission — Structure, Functions, Achievements",ee:"EE Paper 2 · Weak Areas Round 2 — Paper 1 Targeted Restudy",ssc:"CGL Tier 2: Mock Analysis + Targeted Weak Area Practice",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Economy: Resource Mobilization — Types of Resources, Savings & Investment Gap, Tax Revenue (Direct/Indirect), Non-Tax, Banking System, FDI, Public Debt",ee:"EE Paper 2 · Weak Areas Round 2 — Paper 2 Targeted Restudy",ssc:"CGL Tier 1: FULL MOCK TEST #8 — Target 165+/200, Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Economy: Growth & Development — GDP, GNP, NNP, NI, HDI, MPI, Gender Development Index, Jobless Growth, Pro-Poor Growth, Lewis Model, Mixed Economy",ee:"EE Paper 2 · Formula Chart Preparation — All Key Formulas (Paper 1 + Paper 2)",ssc:"CGL GA: Current Affairs August + Budget 2026 Key Points, Economic Survey Highlights",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Economy: Employment — Rural vs Urban, Formal vs Informal, LFPR, Working Age Population, Structural Unemployment, Government Initiatives (MGNREGA, PM-SVANidhi)",ee:"EE Paper 2 · Final Formula Revision + Quick Numerical Practice (20 problems)",ssc:"CGL Tier 2: FULL MOCK TEST #3 — All Sections, Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Economy: Inclusive Growth — Elements (Education, Health, Infrastructure), Indicators (HDI, MPI), Challenges in India (Inequality, Regional Disparity), 12th FYP",ee:"EE Paper 2 · EE COMBINED FULL MOCK — Both Papers, 6 hrs, Exam Day Simulation",ssc:"CGL Tier 2: Mock #3 Analysis + Weak Area Notes",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Economy: Government Budgeting — Revenue A/c vs Capital A/c, Types of Deficits (Revenue/Fiscal/Primary/CAD), FRBM Act, Zero-Based Budgeting, Performance Budgeting",ee:"EE Paper 2 · EE Mega Mock ANALYSIS + Final Weak Topic Notes",ssc:"CSAT: Comprehension — Speed Practice (20 passages, 45 mins timed)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · ANSWER WRITING: Economy Part 1 — 5 Questions, 250 words, timed + Economy PYQs (2010–2025)",ee:"EE Paper 2 · Answer Writing — 4 Long-Form Answers (Exam Quality, 15 marks each)",ssc:"CSAT: Logical Reasoning — All Types (Number Series, Analogy, Blood Relations, Coding)",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS3 · Economy: Land Reforms — Rationale, Abolition of Zamindari, Tenancy Reform, Land Ceiling, Bhoodan Movement, Land Leasing (Lewis, T.W. Schultz), Current Issues",ee:"EE Paper 2 · EE MOCK TEST #1 (Full, Both Papers, Timed)",ssc:"CSAT: Quantitative Aptitude — All Topics (Ratio, Percentage, Time-Work, Geometry basics)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Economy: Liberalization — Three Phases, Effects on Industry/Agriculture/Services/Employment + Industrial Policy (Pre/Post 1991, NMP, SEZ, Make in India, PLI Scheme)",ee:"EE Paper 2 · EE Mock #1 ANALYSIS — Formula Fixing, Weak Topic Notes",ssc:"CSAT: Data Interpretation — All Types (Tables, Bar, Pie, Line, Mixed DI)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Economy: Infrastructure — Energy (Coal/Oil/Gas/Solar/Wind/Nuclear), Ports (Major Ports, Sagarmala), Roads (NHDP, Expressways), Railways (Bullet Train, DFC)",ee:"EE Paper 2 · EE MOCK TEST #2 (Full, Both Papers)",ssc:"CSAT: Decision Making + Interpersonal Skills + Communication (All Types)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Economy: Investment Models — Need, Sources, Public Investment, Private Investment, PPP (BOT, BOOT, Hybrid Annuity), FDI vs FII, Cluster-Based Development",ee:"EE Paper 2 · EE Mock #2 ANALYSIS + Formula Strengthening",ssc:"CSAT: FULL MOCK TEST #1 — 2 hrs, 80 Questions, UPSC CSAT Format",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Indian Society: Salient Features — Diversity (Linguistic, Religious, Regional), Communalism, Regionalism, Secularism in Indian Context",ee:"EE Paper 2 · All Concepts Speed Revision — Paper 1 Topics",ssc:"CSAT: Full Mock Test #2 + Analysis (Track Score vs Target 33%)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Indian Society: Caste System — Evolution (Varna → Jati), Untouchability, Ambedkar's Contributions, Reservation System (History, Issues, OBC, Creamy Layer), Social Mobility",ee:"EE Paper 2 · All Concepts Speed Revision — Paper 2 Topics",ssc:"CSAT: Full Mock Test #3 + Analysis (Identify Weak Question Types)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Indian Society: Women — Historical Status, Current Issues, Women's Movements (Feminist, Dalit Women), Women's Organizations, SHGs, Legal Framework, Schemes",ee:"EE Paper 2 · EE MOCK TEST #3 (Full, Both Papers)",ssc:"CSAT: PYQ Practice — Last 10 Years CSAT Paper (All Question Types)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1+GS3 · CROSS-PAPER ANSWER WRITING: 5 Questions linking Society (GS1) + Economy (GS3) — Poverty, Caste & Development, Women Empowerment & Economic Growth",ee:"EE Paper 2 · EE Mock #3 ANALYSIS",ssc:"CSAT: Full Mock Test #4 + Analysis (Track Improvement)",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS3 · Agriculture: Major Crops (Kharif/Rabi/Zaid) Cropping Patterns, Regional Distribution, Factors Influencing, Recent Trends (Crop Diversification)",ee:"EE Paper 2 · EE MOCK TEST #4 (Full)",ssc:"CGL Tier 2: Quant — Coordinate Geometry, Number Theory Advanced",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Agriculture: Irrigation — Modes (Canal, Tank, Well, Drip, Sprinkler), Water Use Efficiency, Environmental Effects (Waterlogging, Salinity), Reforms, PMKSY",ee:"EE Paper 2 · EE Mock #4 ANALYSIS",ssc:"CGL Tier 2: Quant — Mensuration Advanced (3D Shapes, Frustum, Combined Solids)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Agriculture: Agri Marketing — Traditional Channels, FCI, APMC (Issues), eNAM, FPO, Contract Farming, Futures Trading, Commodity Exchanges, Warehousing",ee:"EE Paper 2 · EE MOCK TEST #5 (Full)",ssc:"CGL Tier 2: English — Advanced Comprehension, Précis Writing, Sentence Reordering",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Agriculture: E-Technology in Agriculture (KISAN Apps, Drone Technology, Digital Land Records) + Technology Missions + Farm Subsidies, MSP (History, Swaminathan Committee)",ee:"EE Paper 2 · EE Mock #5 ANALYSIS",ssc:"CGL Tier 1: FULL MOCK TEST #9 — Target 170+/200",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Agriculture: PDS — Objectives, FCI Procurement, FPS, Aadhar Seeding, Issues, Revamping Ideas + Buffer Stocks Policy + Food Security (NFSM, NFSA 2013)",ee:"EE Paper 2 · Full Syllabus Quick-Scan Revision (All Chapter Headings + Key Formulas)",ssc:"CGL Tier 1: Mock #9 Analysis + Final Weak Area Notes",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Agriculture: Animal Rearing Economics (Dairy, Poultry, Fisheries — Blue Revolution, PM Matsya) + Food Processing (Scope, Location, Supply Chain, SAMPADA Scheme)",ee:"EE Paper 2 · Answer Writing Practice — 5 Long-Form Answers (Exam Quality)",ssc:"CGL Tier 2: FULL MOCK TEST #4 — All Sections, Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · ANSWER WRITING: Agriculture — 5 Questions, 250 words, timed + Agriculture PYQs (2010–2025)",ee:"EE Paper 2 · Answer Writing — 5 More Long-Form Answers",ssc:"CGL Tier 2: Mock #4 Analysis + Weak Area Targeted Practice",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 · Indian Society: Population Issues (Demographic Dividend, Aging), Urbanization (Trends, Smart Cities, Problems), Slums (Pradhan Mantri Awas), Migration Patterns",ee:"EE Paper 2 · EE MOCK TEST #6 (Full, Both Papers)",ssc:"CSAT: Full Mock Test #5 + Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Indian Society: Globalization — Effects on Indian Society (Culture, Language, MSME, Agriculture), Labour Market Changes, Social Capital, Social Movements",ee:"EE Paper 2 · EE Mock #6 ANALYSIS",ssc:"CSAT: Full Mock Test #6 + PYQ Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · S&T: Developments in IT (AI/ML, Cloud, Blockchain, Cybersecurity), IoT, Robotics, ISRO Achievements (Chandrayaan, Gaganyaan, NAVIC, Commercial Launches)",ee:"EE Paper 2 · EE MOCK TEST #7 (Full)",ssc:"CGL GA: Science & Technology Full Revision (All branches)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · S&T: Biotechnology (GM Crops, Bt Cotton, Golden Rice, CRISPR-Cas9, Stem Cell, Gene Therapy, Cloning) + Nanotechnology + Defence Technology (Missile Systems, DRDO)",ee:"EE Paper 2 · EE Mock #7 ANALYSIS",ssc:"CGL GA: Environment & Climate Change Full Revision",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · S&T: IPR (TRIPS Agreement, Patent Act, Copyright, Trademark, GI Tags, Compulsory Licensing) + Indian Scientists, Technology Indigenization",ee:"EE Paper 2 · EE MEGA MOCK — Both Papers, Full Day Exam Simulation (6 hrs)",ssc:"CGL Tier 1: FULL MOCK TEST #10 — Target 175+/200, Analysis",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+],
+"September 2026":[
+  {gs:"GS1 · Geography: Geomorphology — Earth Structure (Core/Mantle/Crust), Rock Types & Rock Cycle, Landforms (Fluvial/Arid/Glacial/Coastal/Aeolian)",ee:"EE Paper 2 · Mega Mock ANALYSIS + Final Weak Areas Identification",ssc:"CGL Tier 1: Mock #10 Analysis + All Exam Weak Areas List",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Climatology — Atmosphere (Layers, Composition), Pressure Belts, Planetary & Seasonal Winds, Jet Streams, Rainfall Types, Climate Classification (Koppen)",ee:"EE Paper 2 · Final Round — Circuit Theory + EM Theory (Last complete revision)",ssc:"CGL Tier 1: Final Prep Mock #11 — Target 178+/200",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Monsoon System — Onset Mechanism, IMD Predictions, El Nino/La Nina, IOD, Indian Climate Regions, Climate Change Impact on Monsoon",ee:"EE Paper 2 · Final Round — Analog + Digital Electronics (Last revision)",ssc:"CGL Tier 2: Final Mock #5 + Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Oceanography — Ocean Currents (Warm/Cold, Indian Ocean), Tides, Coral Reefs (Bleaching), Marine Resources, Sea Level Rise, Blue Economy",ee:"EE Paper 2 · Final Round — Energy Conversion + Power Electronics",ssc:"CGL GA: Current Affairs September + Key International Summits/Agreements",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Biogeography — World Biomes (Forest, Grassland, Desert, Tundra), Biodiversity Hotspots (India's), Ecosystem Services, Ecological Regions",ee:"EE Paper 2 · Final Round — Analog Communication + Control Systems",ssc:"CGL: All-Section Integrated Mock #12 — Full Exam Simulation",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · ANSWER WRITING: Geography Physical — 5 Questions, 250 words (Monsoon, Oceanography, Geomorphology, Biogeography PYQs)",ee:"EE Paper 2 · Final Round — Power Systems + Protection (Last revision)",ssc:"CSAT: Full Mock Test #7 + Analysis",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 · Geography: Indian Physical Geography — Himalayas (Ranges, Formation, Passes, Glaciers), Northern Plains (Formation, Types), Peninsular Plateau, W/E Ghats, Islands",ee:"EE Paper 2 · Final Round — Digital Communication + Microprocessors + Instrumentation",ssc:"CSAT: Full Mock Test #8 + Analysis (Target 120+/200 consistently)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Indian Drainage — Himalayan Rivers (Indus System, Ganga System, Brahmaputra), Peninsular Rivers (Krishna, Godavari, Cauvery), Wetlands, River Interlinking",ee:"EE Paper 2 · EE COMPLETE REVISION DONE ✓ — START PYQ MODE (UPSC 2011–2025)",ssc:"CGL Tier 2: Mock #6 + Analysis — Focus on Weakest Section",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Soils of India — Alluvial (Young/Mature), Black/Regur (Cotton Belt), Red & Yellow, Laterite, Arid/Desert, Forest & Mountain Soils + Degradation & Conservation",ee:"EE Paper 2 · PYQ 2011–2014 (Paper 1 — Circuit Theory, Signals, EM, Analog Electronics)",ssc:"CGL Tier 2: Mock #6 Analysis + All Remaining Weak Areas",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Natural Vegetation & Forests — Types (Tropical Evergreen to Alpine), Deforestation Causes & Impact, FRA, JFM, Afforestation Schemes + Wildlife (NPs, Biosphere Reserves)",ee:"EE Paper 2 · PYQ 2015–2018 (Paper 2 — Control Systems, Power Systems, Protection)",ssc:"CGL Tier 1: FULL MOCK TEST #13 — Target 180+/200",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Human Geography — Population Distribution & Density, Internal Migration (Rural-Urban, Seasonal), International Migration, Tribes of India (Major Tribes, Issues, PVTG)",ee:"EE Paper 2 · PYQ 2019–2022 (Both Papers)",ssc:"CGL GA: All Topics Integrated Mock — History+Polity+Geography+Economy+Science",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · Geography: Economic Geography — Mineral Resources, Energy Resources, Industrial Regions (Iron & Steel, Textile, IT Clusters), Transport (Railways, Roads, Airways, Waterways)",ee:"EE Paper 2 · PYQ 2023–2025 (Both Papers)",ssc:"CSAT: Full Mock Test #9 + Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS1 · ANSWER WRITING: Indian + Human + Economic Geography — 5 Questions, 250 words (Indian Geography PYQs 2010–2025)",ee:"EE Paper 2 · Complete PYQ Analysis — High-Weightage Topics, Answer Pattern",ssc:"CSAT: Full Mock Test #10 + Analysis",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 · Geography PYQ Marathon + FULL Geography REVISION — Maps (All Important Maps), Diagrams, Key Terms Glossary",ee:"EE Paper 2 · Full Revision Summary — One-Pager Per Topic Preparation",ssc:"CGL: Full Integrated Mock Test #14 — All Sections, Analysis",writing:"PYQ Marathon — All topics, pattern analysis + 2 answers"},
+  {gs:"GS3 · Environment: Biodiversity — Types (Genetic/Species/Ecosystem), Importance (Consumptive/Productive/Social), Threats (Habitat Loss, Poaching, Climate), IUCN Red List",ee:"EE Paper 2 · EE MOCK TEST (Full, Both Papers, Timed) — Final Simulation",ssc:"CGL Tier 2: Mock #7 + Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Environment: Conservation — In-situ (NPs, Sanctuaries, Biosphere Reserves, Sacred Groves) vs Ex-situ (Zoos, Seed Banks) + Ramsar + Indian Laws (WPA 1972, EPA 1986, BDA 2002)",ee:"EE Paper 2 · EE Mock ANALYSIS + Final Formula Revision",ssc:"CGL Tier 2: Mock #7 Analysis + Weak Areas",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Environment: Pollution — Air (Criteria Pollutants, AQI, NCAP) + Water (BOD, COD, Sources, Treatment) + Soil (Pesticides, Heavy Metals) + E-Waste, Noise, Light Pollution",ee:"EE Paper 2 · Answer Writing Marathon — 10 Exam-Quality Answers",ssc:"CGL Tier 1: FULL MOCK TEST #15 — Target 183+/200",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Environment: Climate Change — GHG Enhancement, Global Warming Impacts, Ozone Depletion (Montreal Protocol), Desertification, Eutrophication, Acid Rain + Paris Agreement, NDCs",ee:"EE Paper 2 · EE MOCK TEST (Both Papers) + Analysis",ssc:"CSAT: Full Mock Test #11 + Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Environment: EIA — Process (Screening/Scoping/Assessment/Decision), Indian EIA Notification 2006 & 2020 Amendment, Issues + International Agreements (UNFCCC, CBD, CITES, Basel, Rotterdam)",ee:"EE Paper 2 · EE Mock Analysis + Remaining Weak Topics",ssc:"CSAT: Full Mock Test #12 — Target 140+/200 (Must Clear 33%)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Disaster Management — Types (Natural vs Man-Made), NDMA, NDRF, SDMA, Sendai Framework (2015–30 Targets), DM Act 2005, Community DM, Resilience Building",ee:"EE Paper 2 · Final Sprint Revision + Formula Charts Complete",ssc:"CGL Tier 1: FULL MOCK TEST #16 — Target 185+/200",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · ANSWER WRITING: Environment + Disaster Management — 5 Questions, 250 words + Environment PYQs (2010–2025)",ee:"EE Paper 2 · Formula Chart Finalization (Carry to Exam)",ssc:"CGL: Mock #16 Analysis",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS3 · Security: Internal Security — Extremism Factors, LWE/Naxalism (Causes, Geographic Spread, Govt Response — SAMADHAN), Development-Extremism Linkage",ee:"EE Paper 2 · EE PREPARATION COMPLETE ✓ → FINAL MOCK MODE ONLY",ssc:"CGL Tier 2: Quant — Final Revision (All Formulas, All Chapter Types)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Security: Terrorism — J&K Separatism, NE Insurgency (Historical Background, Peace Accords), Hinterland Terror, State-Sponsored Terror, Counter-Terrorism (NIA, NATGRID, MAC, UAPA)",ee:"EE Paper 2 · Paper 1 FINAL MOCK #1 (3 hrs, exam conditions)",ssc:"CGL Tier 2: English — Final Revision (Grammar, Vocabulary, Comprehension)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Security: Cyber Security — Threats (Malware/Phishing/DDoS/Ransomware/APT), Cyber Warfare, CERT-In, National Cyber Security Policy, IT Act, PDPB + Money Laundering (PMLA, FATF)",ee:"EE Paper 2 · Paper 2 FINAL MOCK #1 (3 hrs)",ssc:"CGL Tier 1: FULL MOCK TEST #17 — Target 188+/200",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Security: Border Management (Coastal — MCG, NCMC; Land — Smart Fencing, Vibrant Village) + Organized Crime-Terrorism Nexus (Narco-Terrorism, Hawala, Fake Currency)",ee:"EE Paper 2 · Both Papers FINAL COMBINED MOCK (6 hrs, exam simulation)",ssc:"CGL Tier 2: FULL MOCK TEST #8 — Target Score Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · Security: Security Forces — CRPF, BSF, CISF, NSG, SSB, ITBP + Intelligence Agencies (IB, RAW, NTRO, NSCS) — Mandates, Coordination Issues, Recent Reforms",ee:"EE Paper 2 · Final Mock ANALYSIS + Last Round Revisions",ssc:"CSAT: CSAT FINAL MOCK #13 — Target 150+/200 (CSAT Secured)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · Ethics: Human Interface — Essence of Ethics, Determinants of Ethics, Consequences of Ethics + Dimensions (Normative/Applied/Meta-Ethics) + Ethics in Public & Private Relations",ee:"EE Paper 2 · EE COMPLETE ✓ All Mocks Done — Maintain Formulas Only (30 min/day)",ssc:"CGL: All Sections Final Integrated Mock",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · Ethics: Human Values — Role of Family, Society, Educational Institutions in Inculcating Values + Lessons from Lives of Great Leaders (Gandhi, Ambedkar, Mandela, APJ Abdul Kalam)",ee:"EE: Light Touch — Formula Recall Only",ssc:"CGL: Final Mock Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3 · FULL REVISION — GS3 Complete: Economy + Agriculture + S&T + Environment + Disaster + Security (Speed Review, Key Data, Schemes Summary)",ee:"EE: Light Touch",ssc:"CSAT: Full Mock Test #14 (Last dedicated CSAT session)",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS3 · PYQ MARATHON: Last 10 Years UPSC Mains GS3 Questions — All Topics (Economy, Agriculture, S&T, Environment, Security)",ee:"EE: Light Touch",ssc:"CGL: Final Mock Data Analysis + All-Exam Weak Areas Master List",writing:"PYQ Marathon — All topics, pattern analysis + 2 answers"},
+],
+"October 2026":[
+  {gs:"GS4 · Ethics: Attitude — Content, Structure, Function, Influence on Thought & Behaviour + Moral & Political Attitudes + Social Influence & Persuasion",ee:"EE: Light Touch (Formula Recall, 30 mins)",ssc:"CGL: CGL Final Weak Areas — Quant (Targeted 60-min Practice)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · Ethics: Aptitude & Foundational Values for Civil Service — Integrity, Impartiality, Non-Partisanship, Objectivity, Dedication to Public Service, Empathy, Tolerance",ee:"EE: Light Touch",ssc:"CGL: CGL Final Weak Areas — English (Targeted Practice)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · Ethics: Emotional Intelligence — Goleman's Framework (Self-Awareness, Self-Regulation, Motivation, Empathy, Social Skills), Utilities & Application in Administration",ee:"EE: Light Touch",ssc:"CGL: CGL Final Weak Areas — Reasoning (Targeted Practice)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · Ethics: Moral Thinkers India — Kautilya (Arthashastra, Raj Dharma), Vivekananda, Tagore (Ethics in Education), Gandhi (Satyagraha, Sarvodaya), Ambedkar (Social Justice)",ee:"EE: Light Touch",ssc:"CGL: CGL Final Weak Areas — GA (Targeted Practice)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · Ethics: Moral Thinkers West — Socrates (Socratic Method), Plato (Republic), Aristotle (Virtue Ethics, Nicomachean Ethics), Kant (Categorical Imperative), Bentham/Mill (Utilitarianism), Rawls",ee:"EE: Light Touch",ssc:"CGL Tier 1: FINAL MOCK #18 — Target 190+/200",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · Ethics: Public/Civil Service Values — Status in India, Ethical Concerns & Dilemmas in Govt Institutions, Conflict of Interest, Rules vs Conscience, Whistleblower Protection",ee:"EE: Light Touch",ssc:"CGL Tier 2: FINAL MOCK #9 — All Sections, Full Analysis",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · ANSWER WRITING: Ethics Theory — 5 Long Answers, 150 words each + Ethics PYQs (2013–2025, All Theory Questions)",ee:"EE: Light Touch",ssc:"CSAT: CSAT FINAL COMPLETE MOCK #15 — CSAT PREPARATION COMPLETE ✓",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS4 · Ethics: Probity in Governance — Public Service Concept, Philosophical Basis, Information Sharing, Codes of Ethics vs Codes of Conduct, Work Culture, Quality of Service",ee:"EE: Light Touch",ssc:"CGL: CGL PREPARATION COMPLETE ✓ → CA + Mock Maintenance Mode Only",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · Ethics: RTI, Transparency & Accountability + Corruption Challenges in Governance (Types, Causes, Impact) + Corporate Governance, International Ethics Codes",ee:"EE: Light Touch",ssc:"CA: Current Affairs October — Economy & Finance News",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS4 · CASE STUDIES #1: 5 Case Studies — Administrative Dilemmas (Corruption Offers, Loyalty to Department vs Public Interest, Illegal Orders) — Write Complete Solutions",ee:"EE: Light Touch",ssc:"CA: Current Affairs October — Polity & Governance Updates",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS4 · CASE STUDIES #2: 5 Case Studies — Workplace Ethics (Bribery, Whistle-Blowing Dilemmas, Conflict of Interest, Sexual Harassment, Discrimination)",ee:"EE: Light Touch",ssc:"CA: Current Affairs October — International Relations & Geopolitics",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS4 · CASE STUDIES #3: 5 Case Studies — Social Dilemmas (Caste Issues, Gender Discrimination, Tribal Rights vs Development, Environmental Ethics) + GS4 PYQ Case Studies",ee:"EE: Light Touch",ssc:"CA: Current Affairs October — S&T, Defence, Space, Health",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 · SPEED REVISION: Ancient + Medieval India — Culture, Art, Architecture (Tabular Summary) + Important Historical Maps Practice",ee:"GS4: Ethics Case Studies Review",ssc:"CA: Current Affairs October — Environment & Climate News",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS1 · SPEED REVISION: Modern History (Causes-Events-Consequences Chain) + World History (All Revolutions, WWI, WWII, Cold War Key Points)",ee:"GS4: Ethics Thinkers Quick Review",ssc:"CA: October Monthly CA Complete Consolidation",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS1 · SPEED REVISION: Indian Society (All Sub-topics) + Geography Physical (Geomorphology, Climatology, Oceanography — Key Diagrams)",ee:"GS3: Economy Key Data & Current Statistics",ssc:"CA: Important Reports & Rankings (Oct) — Economic Survey, WDR, HDR",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS1 · SPEED REVISION: Indian Geography Complete (Physical, Drainage, Soils, Vegetation, Human, Economic) + Important Maps Practice (15 Maps)",ee:"GS3: Agriculture + Food Security Key Schemes & Data",ssc:"CA: Government Schemes & Policy Updates",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"UPSC MAINS MOCK TEST #1 — GS1 Full Paper (3 hrs, 20 Questions, UPSC Exam Format, Strict Time Keeping)",ee:"GS3: S&T + Environment Latest News",ssc:"CA: Weekly Current Affairs Consolidation",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS1 MOCK #1 ANALYSIS — Evaluate ALL 20 Answers, Rewrite 3 Worst Answers, Create Weak Topics List, Plan Improvement",ee:"GS3: Security & Disaster Management News",ssc:"CA: Weekly CA Quiz (50 Qs from Past 7 Days)",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"UPSC MAINS MOCK TEST #2 — GS2 Full Paper (3 hrs, UPSC Format, Strict Time Keeping)",ee:"GS4: Ethics Case Studies Review",ssc:"CA: Weekly CA",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS2 MOCK #2 ANALYSIS — Evaluate ALL Answers, Rewrite 3 Worst, Polity/IR/Governance Weak Areas Restudy",ee:"GS4: Ethics Revision",ssc:"CA: Economic Data Update (GDP Estimates, Trade Data)",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"UPSC MAINS MOCK TEST #3 — GS3 Full Paper (3 hrs, UPSC Format)",ee:"EE: EE Full Mock (Both Papers, 6 hrs)",ssc:"CA: Monthly CA Digest",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS3 MOCK #3 ANALYSIS — Economy/Agriculture/Security Weak Areas Restudy + Answer Quality Improvement",ee:"EE: EE Mock Analysis",ssc:"CA: India Year Book Key Data Points",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"UPSC MAINS MOCK TEST #4 — GS4 Full Paper (3 hrs, Case Studies + Theory Mix, UPSC Format)",ee:"EE: Light Touch",ssc:"CA: International Affairs (UN, BRICS, G20, ASEAN Updates)",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS4 MOCK #4 ANALYSIS — Case Study Rewriting (Quality Improvement), Ethics Answer Structure Improvement",ee:"EE: Light Touch",ssc:"CA: Sports, Awards, Cultural Events, Summits (Oct)",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"OPTIONAL EE — FULL EXAM SIMULATION: Paper 1 (3 hrs) + Break (1 hr) + Paper 2 (3 hrs) — Total 6-hr Optional Exam Day",ee:"EE: FULL EXAM DAY SIMULATION",ssc:"CA: Weekly CA Revision",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"EE MOCK ANALYSIS — Deep Answer Evaluation, Formula Fixing, Strong vs Weak Topic Categorization, Numerical Rework",ee:"EE: Mock Analysis Day",ssc:"CA: Defence, Space, Science Technology News",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS1+GS2 INTEGRATED WEAK AREAS — Study All Flagged Topics from GS1 & GS2 Mocks + Make Consolidated Improvement Notes",ee:"GS4: Ethics Integration (link GS4 to GS2 governance)",ssc:"CA: October Full CA Revision (All Months of 2026 so far)",writing:"1 GS answer + notes update + error log"},
+  {gs:"GS3+GS4 INTEGRATED WEAK AREAS — Study All Flagged Topics from GS3 & GS4 Mocks + Cross-link Ethics with Economy & Governance",ee:"GS1: Important Geography Maps Revision",ssc:"CSAT: Light Review (30 mins, Concept Recall Only)",writing:"1 GS answer + notes update + error log"},
+  {gs:"ANSWER WRITING MARATHON — 10 Questions Across ALL 4 GS Papers (250 words each, timed, mix of all subjects, test variety of question types)",ee:"EE: Numerical Practice (20 problems)",ssc:"CA: Monthly CA Quiz (100 Qs — All Subjects)",writing:"Answer Writing: Full timed session — 5 Questions, 250 words each"},
+  {gs:"GS1 FINAL QUICK REVISION — Ancient+Medieval+Modern+World History (Flash Card Method, All Key Events, Comparisons, 3 hrs)",ee:"GS3: Key Economic Data & Statistics",ssc:"CA: October Complete CA Consolidation",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS2 FINAL QUICK REVISION — Polity+Governance+Social Justice+IR (Flash Card Method, Key Case Laws, Important Committees, 3 hrs)",ee:"GS4: Case Studies Summary Sheet",ssc:"CA: October Final CA + November Planning",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+],
+"November 2026":[
+  {gs:"CURRENT AFFAIRS MEGA REVISION — June–October 2026 (Drishti Monthly Issues × 5 months, Complete Review of All Developments)",ee:"EE: Light Formula Recall (30 mins)",ssc:"CA: Full 5-Month CA Summary Recap",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"CA DEEP DIVE: Economy + Budget 2026-27 Key Points + RBI Policy + Banking Sector + Financial Institutions News",ee:"EE: Light Revision",ssc:"CA: Economy-Focused Deep Dive",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"CA DEEP DIVE: Environment + Biodiversity + Climate (COP30, IPCC Reports, Green Initiatives, Environment Schemes)",ee:"EE: Light Revision",ssc:"CA: Environment-Focused Deep Dive",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"CA DEEP DIVE: Science & Technology + Space (ISRO Missions) + Defence (New Weapons, Treaties) + Health (NHM Updates) + Education",ee:"EE: Formula Recall",ssc:"CA: S&T-Focused Deep Dive",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"CA DEEP DIVE: Polity + Governance + Social Justice + Welfare Schemes Launched (2026)",ee:"EE: PYQ Quick Recall",ssc:"CA: Polity-Focused Deep Dive",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"CA DEEP DIVE: International Relations + Geopolitics + India's Foreign Policy Moves + Important Summits (G20, SCO, BRICS, SAARC, ASEAN)",ee:"EE: Answer Writing Practice",ssc:"CA: IR-Focused Deep Dive",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"UPSC MAINS MOCK TEST #5 — GS1 Full Paper (3 hrs, Exam Conditions) + Immediate Self-Evaluation",ee:"EE: EE Full Mock (Both Papers)",ssc:"CA: Weekly CA Consolidation",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS1 MOCK #5 ANALYSIS — Deep Evaluation of All 20 Answers, Rewrite 5 Answers, Update Weak Topic Notes",ee:"EE: EE Mock Analysis",ssc:"CA: Weekly CA",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"UPSC MAINS MOCK TEST #6 — GS2 Full Paper (3 hrs, Exam Conditions)",ee:"EE: EE Full Mock",ssc:"CA: Weekly CA",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS2 MOCK #6 ANALYSIS — Deep Evaluation, Answer Rewrite, IR/Polity/Social Justice Weak Area Restudy",ee:"EE: EE Mock Analysis",ssc:"CA: Weekly CA",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"UPSC MAINS MOCK TEST #7 — GS3 Full Paper (3 hrs, Economy + Agriculture + Environment + Security)",ee:"EE: EE Full Mock",ssc:"CA: Weekly CA",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS3 MOCK #7 ANALYSIS — Economy/Security Weak Areas, Answer Quality Improvement, Data Integration",ee:"EE: EE Mock Analysis",ssc:"CA: November Monthly CA Consolidation",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"UPSC MAINS MOCK TEST #8 — GS4 Full Paper (3 hrs, Focus: Case Study Quality & Ethics Answer Depth)",ee:"EE: EE Final Full Mock (Both Papers)",ssc:"CA: Weekly CA",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS4 MOCK #8 ANALYSIS — Case Study Complete Rewriting Session, Ethics Theory Answer Template Improvement",ee:"EE: EE Final Mock Analysis",ssc:"CA: Monthly CA Consolidation + Scheme Updates",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS1 FINAL REVISION — All Chapters Flash Notes (Ancient, Medieval, Modern, World History, Society, Geography) — Flashcard Speed Method",ee:"EE: EE Final Formula Sheet Preparation (Carry-to-Exam Sheet)",ssc:"CA: Important Rankings & Index Reports (GHI, HDI, WEF, EDB, Press Freedom)",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS2 FINAL REVISION — All Chapters Flash Notes (Polity, Governance, Social Justice, IR) — Flashcard Speed Method",ee:"EE: EE Final Answer Templates (One template per question type)",ssc:"CA: Government Schemes Final Data (Key Beneficiaries, Budgets, Outcomes)",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS3 FINAL REVISION — All Chapters Flash Notes (Economy, Agriculture, S&T, Environment, Disaster, Security) — Flashcard Speed Method",ee:"EE: EE Final Notes (Last Check of All Chapters)",ssc:"CA: Economy Data Final (GDP, Inflation, CAD, FDI, Forex Reserves)",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS4 FINAL REVISION — Ethics Thinkers Summary (10 Thinkers, 5 Key Points Each) + All Case Study Types + High-Yield PYQ Answer Templates",ee:"EE: EE Final Notes (All formulas confirmed)",ssc:"CA: IR & Geopolitics Final (India's Treaties, Agreements, Groupings in 2026)",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"UPSC MAINS MEGA MOCK — GS1 + GS2 (Back-to-Back 6 Hours, Full Exam Simulation, No Breaks Beyond Standard)",ee:"EE: EE Mock",ssc:"CA: Weekly CA Consolidation",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"MEGA MOCK ANALYSIS — GS1 + GS2 (Deep Evaluation, Answer Improvement, Final Notes Update — This is the Last Major Revision)",ee:"EE: EE Mock Analysis",ssc:"CA: Mock Analysis",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"UPSC MAINS MEGA MOCK — GS3 + GS4 (Back-to-Back 6 Hours, Full Exam Simulation, Case Studies + Theory)",ee:"EE: EE Mock",ssc:"CA: Weekly CA Consolidation",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"MEGA MOCK ANALYSIS — GS3 + GS4 (Deep Evaluation, Case Study Rewriting, Final Notes, Answer Templates Ready)",ee:"EE: EE Mock Analysis",ssc:"CA: Mock Analysis",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"OPTIONAL EE FINAL MOCK #1 — Paper 1 (3 hrs, Full Exam Simulation, Exam Conditions — No Distractions)",ee:"EE: FULL PAPER 1 EXAM SIMULATION",ssc:"CA: Final CA Marathon — Top 100 CA Facts (June–Nov)",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"OPTIONAL EE FINAL MOCK #2 — Paper 2 (3 hrs, Full Exam Simulation, Exam Conditions)",ee:"EE: FULL PAPER 2 EXAM SIMULATION",ssc:"CA: Final CA Marathon — Top 100 CA Facts continued",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"EE FINAL MOCK ANALYSIS + Complete Syllabus Coverage Checklist (All 4 GS Papers, Optional EE — Every Topic Verified)",ee:"EE: Final Analysis + Formula Sheet Final",ssc:"CA: Remaining Gaps in CA + Last Updates",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"GS1+GS2 LAST MINUTE REVISION — Highest-Yield PYQ Topics Only + Top 50 Important Facts Per Paper + Critical Case Laws",ee:"EE: Light Review (30 mins only)",ssc:"CA: Top 50 CA Facts per subject — Rapid Fire",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"GS3+GS4 LAST MINUTE REVISION — Highest-Yield PYQ Topics Only + Top 50 Important Data Points Per Paper + Best Case Studies",ee:"EE: Light Review (30 mins only)",ssc:"CA: Top 50 CA Facts continued — Rapid Fire",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"FULL INTEGRATED MOCK — All 4 GS Papers + Optional (Full Day, Exam Conditions, Maximum Effort, No Compromise)",ee:"EE: Full Day Exam Simulation",ssc:"CA: Final Review of All Current Affairs",writing:"Mock Test Day — Full paper simulation + evaluate all answers"},
+  {gs:"INTEGRATION ANALYSIS — Final Mock Review, Last Notes Update, Syllabus Checklist Complete, Plan December Prelims Transition",ee:"EE: COMPLETE ✓",ssc:"CA: All Notes Ready ✓",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+  {gs:"🏁 SYLLABUS 100% COMPLETE — Light Self-Assessment, Checklist Verification, Plan December Shift to UPSC Prelims Preparation",ee:"EE Optional: COMPLETE ✓ Ready for Exam",ssc:"CGL ✓ | CSAT ✓ | Mains Prep ✓ | All Exams Ready ✓",writing:"Revision Day — Speed review all notes + 2 revision answers"},
+],
+"December 2026":[
+  {gs:"Prelims Start: Polity — Constitution Features, Preamble, Basic Structure, Amendments (Art 368, Key Amendments 1st-104th)",ee:"EE: Formula recall only (30 min)",ssc:"CSAT: Comprehension — 10 passages timed",writing:"Prelims MCQ Practice: 50 Polity MCQs"},
+  {gs:"Polity: Fundamental Rights (Art 12-35) — All 6 Rights, Writs, Case Laws, Exceptions + DPSP + Fundamental Duties",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning — Number Series, Analogy, Classification",writing:"Prelims MCQ Practice: 50 Polity MCQs"},
+  {gs:"Polity: Parliament — LS/RS Structure, Functions, Conduct, Anti-Defection, Privilege + State Legislature",ee:"EE: Formula recall only",ssc:"CSAT: Quant — Ratio, Percentage, Profit-Loss (Timed 30 Qs)",writing:"Prelims MCQ Practice: 50 Polity MCQs"},
+  {gs:"Polity: Union Executive (President, PM, Council of Ministers) + State Executive (Governor) + Emergency Provisions",ee:"EE: Formula recall only",ssc:"CSAT: Quant — SI-CI, Time-Work, Pipes & Cisterns",writing:"Prelims MCQ Practice: 50 Polity MCQs"},
+  {gs:"Polity: Judiciary (SC/HC, Jurisdiction, PIL) + Federal Structure (7th Schedule, Centre-State) + Local Govt (73rd/74th Amendment)",ee:"EE: Formula recall only",ssc:"CSAT: Quant — TSD, Trains, Boats, Mensuration 2D",writing:"Prelims MCQ Practice: 50 Polity MCQs"},
+  {gs:"Polity: Constitutional Bodies (EC, CAG, UPSC, Finance Commission) + Statutory Bodies (NITI, RBI, SEBI, NHRC, Lokpal)",ee:"EE: Formula recall only",ssc:"CSAT: Data Interpretation — Bar, Pie, Line charts (20 sets)",writing:"Prelims MCQ Practice: 50 Polity MCQs"},
+  {gs:"Polity FULL MOCK: 100 MCQs Timed (75 min) + Analysis + Error Notebook Update",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #1 (80 Qs, 2 hrs) + Analysis",writing:"2 GS Polity answers + Error log update"},
+  {gs:"Environment: Biodiversity — Types, Importance, Threats, IUCN Red List, Hotspots (India's 4 hotspots), CITES",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning — Blood Relations, Direction Test, Syllogism (30 Qs)",writing:"Prelims MCQ Practice: 50 Environment MCQs"},
+  {gs:"Environment: Conservation — National Parks, Wildlife Sanctuaries, Biosphere Reserves (India list), Ramsar Sites, UNESCO sites",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning — Seating Arrangement, Puzzle, Input-Output",writing:"Prelims MCQ Practice: 50 Environment MCQs"},
+  {gs:"Environment: Pollution — Air (AQI, NCAP), Water (BOD, COD), Solid Waste, E-Waste, Noise + Environmental Laws (EPA 1986, WPA 1972)",ee:"EE: Formula recall only",ssc:"CSAT: Quant — Algebra, Quadratic Equations, Sequence-Series",writing:"Prelims MCQ Practice: 50 Environment MCQs"},
+  {gs:"Environment: Climate Change — GHG, Global Warming, Ozone Depletion, Paris Agreement, NDCs, COP30, UNFCCC, IPCC",ee:"EE: Formula recall only",ssc:"CSAT: Quant — Permutation, Combination, Probability",writing:"Prelims MCQ Practice: 50 Environment MCQs"},
+  {gs:"Environment: International Agreements — CBD, CITES, Ramsar, Basel, Rotterdam, Stockholm, Minamata + EIA Process",ee:"EE: Formula recall only",ssc:"CSAT: Quant — Coordinate Geometry, Trigonometry basics",writing:"Prelims MCQ Practice: 50 Environment MCQs"},
+  {gs:"Environment: Ecosystems, Food Chains, Ecological Pyramids, Biomes, Wetlands, Coral Reefs, Mangroves, Sacred Groves",ee:"EE: Formula recall only",ssc:"CSAT: Quant — Statistics (Mean, Median, Mode, SD)",writing:"Prelims MCQ Practice: 50 Environment MCQs"},
+  {gs:"Environment FULL MOCK: 100 MCQs Timed + Analysis + CA Environment (COP30, new Protected Areas, schemes)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #2 (80 Qs, 2 hrs) + Analysis",writing:"2 Environment answers + Error log"},
+  {gs:"S&T: Space — ISRO Missions (Chandrayaan, Gaganyaan, NAVIC, Aditya L1), PSLV/GSLV/LVM3, Commercial Space, Space Policy",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension — 10 Science passages timed",writing:"Prelims MCQ Practice: 50 S&T MCQs"},
+  {gs:"S&T: Biotechnology — GM Crops, Bt Cotton, CRISPR-Cas9, Gene Therapy, Stem Cells, Cloning, Vaccines (mRNA) + Biosafety",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning — Critical Reasoning, Cause-Effect, Venn Diagrams",writing:"Prelims MCQ Practice: 50 S&T MCQs"},
+  {gs:"S&T: IT & Emerging Tech — AI/ML, Blockchain, IoT, 5G/6G, Cloud Computing, Cybersecurity, Quantum Computing",ee:"EE: Formula recall only",ssc:"CSAT: Decision Making — All types (50 Qs timed)",writing:"Prelims MCQ Practice: 50 S&T MCQs"},
+  {gs:"S&T: Defence Tech — Missiles (Agni, Prithvi, BrahMos, Astra), Satellites (Spy Sat, IRNSS), Nuclear Doctrine, DRDO Projects",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #3 + Analysis",writing:"Prelims MCQ Practice: 50 S&T MCQs"},
+  {gs:"Science: Physics — Laws of Motion, Thermodynamics, Sound, Light (Optics), Electricity, Magnetism, Nuclear Physics (Key Concepts)",ee:"EE: Formula recall only",ssc:"CSAT: Quant Speed Drill — Mixed 40 Qs in 45 mins",writing:"Prelims MCQ Practice: 50 Science MCQs"},
+  {gs:"Science: Chemistry — Periodic Table, Chemical Bonds, Acids-Bases, Carbon Compounds, Polymers, Nanomaterials, Fertilizers",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning Speed Drill — Mixed 40 Qs in 45 mins",writing:"Prelims MCQ Practice: 50 Science MCQs"},
+  {gs:"Science: Biology — Cell Biology, Genetics (DNA, RNA, Chromosomes), Human Body Systems, Diseases (Bacterial/Viral/Parasitic), Nutrition",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #4 + Analysis",writing:"2 GS Science answers + Error log"},
+  {gs:"Current Affairs June-September 2026 Revision: Economy — GDP, RBI Policies, Budget Key Points, Banking News, FDI, Trade",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #5 + Analysis — Track Progress",writing:"1 CA-linked answer + error log"},
+  {gs:"Current Affairs June-September: Polity + Governance — SC Judgments, New Laws, Parliamentary Bills, Schemes Launched",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension Sprint — 15 passages in 75 mins",writing:"1 CA-linked answer + error log"},
+  {gs:"Current Affairs June-September: IR + Geopolitics — India's Foreign Policy moves, Bilateral Visits, International Conflicts, Agreements",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning Sprint — 40 mixed Qs in 45 mins",writing:"1 CA-linked answer + error log"},
+  {gs:"Current Affairs Oct-Dec 2026: Economy + Environment + Science — Latest News, New Appointments, Awards, Reports",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #6 + Analysis",writing:"1 CA-linked answer + error log"},
+  {gs:"Prelims Full Mixed Mock #1: GS 100 MCQs + CSAT 80 MCQs — Full Prelims Simulation (2 hrs GS + 2 hrs CSAT)",ee:"EE: Formula recall only",ssc:"CSAT: Included in Full Mock today",writing:"Full Mock analysis + error notebook update"},
+  {gs:"Full Mock #1 Analysis — Deep evaluation, wrong answer patterns, weak topic list. Start Weak Areas Notes File",ee:"EE: Formula recall only",ssc:"CSAT: Mock Analysis + Comprehension weak areas redo",writing:"Weak topic notes + 3 answer rewrites"},
+  {gs:"Polity + Environment + S&T INTEGRATED REVISION — All three subjects speed review + 150 MCQ sprint (timed)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #7 + Analysis",writing:"Revision answers × 2 + error log"},
+  {gs:"Buffer Day: All December topics backlog closure + Error Notebook complete review + December CA consolidation",ee:"EE: Formula recall only",ssc:"CSAT: Mock Analysis + weak areas",writing:"Short notes update"},
+  {gs:"December FINAL MOCK: GS 100 MCQs (Polity + Env + S&T + Science timed) + Full Analysis",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #8 — December final",writing:"Full analysis + January planning"},
+  {gs:"REST + REVIEW: December assessment — what was strong, what needs work. Plan January in detail.",ee:"EE: REST",ssc:"CSAT: REST",writing:"Rest + next month plan"},
+],
+"January 2027":[
+  {gs:"Economy Prelims: National Income Concepts — GDP, GNP, NNP, NI, Real vs Nominal, Base Year, GDP Deflator, PPP, MPI, HDI",ee:"EE: Formula recall only (20 min)",ssc:"CSAT: Comprehension — 10 Economy passages",writing:"Prelims MCQ Practice: 60 Economy MCQs"},
+  {gs:"Economy: Monetary Policy — RBI Structure, Tools (CRR, SLR, Repo, Reverse Repo, OMO), Inflation Targeting, MPC, Types of Inflation",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning — Mixed 40 Qs timed",writing:"Prelims MCQ Practice: 60 Economy MCQs"},
+  {gs:"Economy: Banking System — Commercial Banks, RBI Role, NBFC, Cooperative Banks, Payment Banks, Small Finance Banks, NPA Crisis, IBC",ee:"EE: Formula recall only",ssc:"CSAT: Quant — DI Tables + Caselet (30 Qs timed)",writing:"Prelims MCQ Practice: 60 Economy MCQs"},
+  {gs:"Economy: Fiscal Policy — Revenue/Capital A/c, Deficit Types (Revenue/Fiscal/Primary/CAD), FRBM Act, Types of Budgets, Tax Structure",ee:"EE: Formula recall only",ssc:"CSAT: Quant — DI Charts (Pie, Bar, Line) 30 Qs",writing:"Prelims MCQ Practice: 60 Economy MCQs"},
+  {gs:"Economy: External Sector — BoP (CA + CA), BOP Crisis, Exchange Rate (Fixed vs Floating), FEMA vs FERA, FDI vs FII, ECB",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #9 + Analysis",writing:"Prelims MCQ Practice: 60 Economy MCQs"},
+  {gs:"Economy: Government Schemes — Mega List (PM-JAY, PM-KISAN, PM-SVANidhi, MGNREGA, Jan Dhan, PM Awas, Stand-Up India, PLI)",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension + Decision Making (50 Qs timed)",writing:"Prelims MCQ Practice: 60 Economy MCQs"},
+  {gs:"Economy FULL MOCK: 100 MCQs Timed + Analysis + Update Error Notebook",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #10 + Analysis",writing:"2 Economy answers + Error log"},
+  {gs:"Economy: Agriculture — MSP (History, Swaminathan Committee), Cropping Patterns, Irrigation Modes, Water Use Efficiency, PMKSY",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning Mixed Marathon — 60 Qs in 70 mins",writing:"Prelims MCQ Practice: 50 Agriculture MCQs"},
+  {gs:"Economy: Food Security — NFSM, NFSA 2013, FCI Procurement, Buffer Stocks, PDS Reform, eNAM, FPO, Contract Farming",ee:"EE: Formula recall only",ssc:"CSAT: Quant Mixed Marathon — 60 Qs in 70 mins",writing:"Prelims MCQ Practice: 50 Agriculture MCQs"},
+  {gs:"Economy: Industry — Industrial Policy (Pre/Post 1991), LPG Reforms, Make in India, PLI Schemes, SEZ, MSME, NMP",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #11 + Analysis",writing:"Prelims MCQ Practice: 50 Industry MCQs"},
+  {gs:"Economy: Infrastructure — Energy (Coal/Oil/Gas/Solar/Wind/Nuclear Stats), Smart Cities, NHDP, Railway Budget, Sagarmala, DFC",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension Sprint — 15 passages 75 mins",writing:"Prelims MCQ Practice: 50 Infrastructure MCQs"},
+  {gs:"Economy: International Institutions — IMF, World Bank (Roles, Quotas), WTO (Key Agreements, Disputes), ADB, NDB, AIIB",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning + Decision Making (50 Qs timed)",writing:"Prelims MCQ Practice: 50 International Economy MCQs"},
+  {gs:"Economy: Reports & Indices — Economic Survey, WEF GCI, Ease of Doing Business, GHI, HDI, WDR, WEO, ASER Report, NITI Reports",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #12 + Analysis",writing:"2 Economy answers + Error log"},
+  {gs:"Economy Mixed FULL MOCK: 100 MCQs + Analysis. Target: 70%+ on Economy section",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #13 + Analysis",writing:"Weak areas redo × 3 topics"},
+  {gs:"S&T Prelims Deep: ISRO 2026 Missions + Space Debris + Starlink + IRNSS + Geo-stationary vs Polar Satellites",ee:"EE: Formula recall only",ssc:"CSAT: Quant Sprint — 50 Qs in 55 mins",writing:"Prelims MCQ Practice: 60 S&T MCQs"},
+  {gs:"S&T: Nuclear Energy — Fission vs Fusion, Nuclear Reactors (PWR, BWR, PHWR, FBR), DAE, India's Nuclear Doctrine, NPT, CTBT",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning Sprint — 50 Qs in 55 mins",writing:"Prelims MCQ Practice: 60 S&T MCQs"},
+  {gs:"S&T: Health Technology — Vaccines (Types, mRNA), CRISPR, Drug Resistance, AMR, ICMR, WHO Programs, One Health Approach",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #14 + Analysis",writing:"Prelims MCQ Practice: 60 S&T MCQs"},
+  {gs:"Disaster Management: NDMA, NDRF, Sendai Framework (4 Priorities, 7 Targets), DM Act 2005, Hyogo → Sendai Transition, SAARC Disaster Centre",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension + DI (50 Qs timed)",writing:"Prelims MCQ Practice: 50 Disaster MCQs"},
+  {gs:"Security: LWE/Naxalism, J&K Terrorism, NE Insurgency, Cyber Threats, Money Laundering (PMLA, FATF), Hawala, Fake Currency",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #15 + Analysis",writing:"Prelims MCQ Practice: 50 Security MCQs"},
+  {gs:"Current Affairs October-January: S&T + Defence + Space + Health — Latest News, Appointments, Missions, Awards",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension + Reasoning (50 Qs timed)",writing:"1 CA-linked answer"},
+  {gs:"Prelims Full Mixed Mock #2: GS 100 MCQs + CSAT 80 MCQs — Full Prelims Simulation",ee:"EE: Formula recall only",ssc:"CSAT: Included in today's full mock",writing:"Full mock analysis + error notebook"},
+  {gs:"Full Mock #2 Analysis — Economy + S&T weak area identification + targeted redo",ee:"EE: Formula recall only",ssc:"CSAT: Mock analysis + weak question types redo",writing:"Weak topic notes + answer rewrites"},
+  {gs:"CSAT Intensive: Comprehension — Speed Reading Techniques, Main Idea Identification, Inference Questions, Vocabulary in Context",ee:"EE: Formula recall only",ssc:"CSAT: 20 comprehension passages in 120 mins",writing:"CSAT strategy notes"},
+  {gs:"CSAT Intensive: Logical Reasoning — Critical Reasoning (Arguments, Assumptions, Conclusions, Inferences), Cause-Effect",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #16 + Deep Analysis",writing:"CSAT notes update"},
+  {gs:"CSAT Intensive: Quant — Mental Math Shortcuts, DI Tricks, Approximation, Back-calculation, Elimination Method",ee:"EE: Formula recall only",ssc:"CSAT: 30 DI sets + 20 Quant Qs in 90 mins",writing:"CSAT strategy notes"},
+  {gs:"Current Affairs November-January: Polity + Governance + IR — Bills passed, court orders, diplomatic events, election results",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #17 + Analysis",writing:"1 CA-linked answer + error log"},
+  {gs:"Prelims Full Mixed Mock #3: GS 100 MCQs + CSAT 80 MCQs — Target: GS 60%+ and CSAT 40%+",ee:"EE: Formula recall only",ssc:"CSAT: Included in today's full mock",writing:"Full mock analysis + improvement plan"},
+  {gs:"January FINAL REVISION: Economy + S&T + Disaster + Security speed review (Flash card method, 3 hrs)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #18 + Analysis",writing:"Month summary notes + Feb planning"},
+  {gs:"REST + REVIEW: January assessment. Economy mastered? CSAT improving? Update weak topic file.",ee:"EE: REST",ssc:"CSAT: REST",writing:"Rest + February preparation notes"},
+  {gs:"REST + CA consolidation: January Current Affairs full summary (30 min reading, 30 min notes)",ee:"EE: Light formula recall",ssc:"CSAT: Quick 20-Q warm-up",writing:"CA digest update"},
+],
+"February 2027":[
+  {gs:"Geography Prelims: World — Geomorphology (Earth Structure, Rock Cycle, Landforms: Fluvial/Arid/Glacial/Coastal) + Plate Tectonics",ee:"EE: Formula recall only (20 min)",ssc:"CSAT: FULL MOCK TEST #19 + Analysis",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography: Climatology — Pressure Belts, Planetary Winds (Trade/Westerlies/Polar), Jet Streams, Monsoon, El Nino, La Nina, IOD",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension — 10 Geography passages",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography: Oceanography — Ocean Currents (warm/cold, Indian Ocean currents), Tides, Coral Reefs, Sea Level Rise, Ocean Floor",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning — 40 mixed Qs timed",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography: Biogeography — World Biomes (Tropical/Temperate/Boreal/Tundra/Desert), Biodiversity Hotspots, Ecological Regions",ee:"EE: Formula recall only",ssc:"CSAT: Quant — Mixed 40 Qs timed",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography: Indian Physical — Himalayas (Ranges, Formation, Passes: Nathu La/Rohtang/Zoji La), Northern Plains, Peninsular Plateau",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #20 + Analysis",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography: Indian Drainage — Ganga System (tributaries, dams), Brahmaputra, Peninsular Rivers (Krishna, Godavari, Cauvery), River Interlinking",ee:"EE: Formula recall only",ssc:"CSAT: DI Sprint — 20 sets in 90 mins",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography FULL MOCK: 100 MCQs Timed + Analysis + India Map Practice (All Important Maps + Passes + Rivers)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #21 + Analysis",writing:"2 Geography answers + Error log"},
+  {gs:"Geography: Soils of India — Alluvial (Young/Mature), Black/Regur (Cotton), Red-Yellow, Laterite, Arid, Forest, Degradation, NLRMP",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning Marathon — 60 Qs in 70 mins",writing:"Prelims MCQ Practice: 60 Indian Geography MCQs"},
+  {gs:"Geography: Natural Vegetation — Tropical Evergreen, Deciduous, Thorn, Alpine + Protected Areas (NPs, Tiger Reserves, Ramsar Sites LIST)",ee:"EE: Formula recall only",ssc:"CSAT: Quant Marathon — 60 Qs in 70 mins",writing:"Prelims MCQ Practice: 60 Indian Geography MCQs"},
+  {gs:"Geography: Minerals & Energy Resources — Coal (Types, Fields), Petroleum (Basins), Iron Ore, Manganese, Bauxite, Rare Earths, Renewable Map",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #22 + Analysis",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography: Human Geography — Population Density (State-wise), Migration Trends, Tribes (PVTG List, Location), Linguistic Distribution",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension Sprint — 15 passages 75 mins",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography: Economic Geography — Industrial Regions, Transport (Railway Zones, Major Ports, Airports, National Highways Map)",ee:"EE: Formula recall only",ssc:"CSAT: Decision Making + Interpersonal Skills (50 Qs)",writing:"Prelims MCQ Practice: 60 Geography MCQs"},
+  {gs:"Geography: Map Work Marathon — 2 hours of India + World maps (Countries, Cities, Rivers, Mountain Ranges, Straits, Passes, Seas)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #23 + Analysis",writing:"Map practice notes + error log"},
+  {gs:"Geography Mixed FULL MOCK #4: 100 MCQs + Analysis. Identify geography weak areas",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #24 + Analysis",writing:"Weak areas redo × 3 topics"},
+  {gs:"Physics Prelims: Laws (Newton, Conservation, Thermodynamics), Sound (Doppler, Ultrasound), Light (Reflection, Refraction, Mirrors/Lenses, Spectrum)",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension + Reasoning (50 Qs timed)",writing:"Prelims MCQ Practice: 60 Physics MCQs"},
+  {gs:"Physics: Electricity & Magnetism (Ohm's Law, Faraday's Law, Electromagnetic Induction) + Nuclear Physics (Radioactivity, Fission, Fusion, Half-life)",ee:"EE: Formula recall only",ssc:"CSAT: Quant + DI (50 Qs timed)",writing:"Prelims MCQ Practice: 60 Physics MCQs"},
+  {gs:"Chemistry: Periodic Table (Groups, Periods, Trends), Chemical Bonds (Ionic/Covalent/Metallic), Acids-Bases (pH, Indicators), Salts",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #25 + Analysis",writing:"Prelims MCQ Practice: 60 Chemistry MCQs"},
+  {gs:"Chemistry: Organic — Hydrocarbons, Carbon Compounds, Polymers (Natural/Synthetic), Rubber, Soap, Detergents, Dyes, Nanomaterials, Fertilizers + Pesticides",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension Sprint + Decision Making",writing:"Prelims MCQ Practice: 60 Chemistry MCQs"},
+  {gs:"Biology: Cell (Prokaryote/Eukaryote, Organelles), Cell Division, Genetics (DNA, RNA, Chromosomes, Mendel's Laws, Blood Groups)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #26 + Analysis",writing:"Prelims MCQ Practice: 60 Biology MCQs"},
+  {gs:"Biology: Human Body — Digestive, Respiratory, Circulatory, Nervous, Endocrine Systems + Diseases (Bacterial/Viral/Parasitic/Deficiency)",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning + Quant Mixed (50 Qs timed)",writing:"Prelims MCQ Practice: 60 Biology MCQs"},
+  {gs:"Science Mixed FULL MOCK: 100 MCQs (Physics+Chemistry+Biology timed) + Prelims Full Sim #5 (GS+CSAT)",ee:"EE: Formula recall only",ssc:"CSAT: Included in today's full simulation",writing:"Full mock analysis + science error log"},
+  {gs:"Current Affairs November-February: Economy + Environment + Science — All news, New PAs, Appointments, Reports",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #27 + Analysis",writing:"1 CA-linked answer"},
+  {gs:"Prelims Full Simulation #5: GS 100 MCQs + CSAT 80 MCQs — Target GS 65%+, CSAT 40%+",ee:"EE: Formula recall only",ssc:"CSAT: Included in today's simulation",writing:"Full mock analysis"},
+  {gs:"Mock #5 Analysis — Geography + Science weak areas deep dive + targeted MCQ practice (50 Qs per weak topic)",ee:"EE: Formula recall only",ssc:"CSAT: Mock analysis + CSAT weak areas redo",writing:"Weak topic notes update"},
+  {gs:"Maps + Diagrams Marathon: 3 hours — India political map, Physical map, All rivers, Rail network, NPs, Tiger Reserves, Biosphere Reserves",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #28 + Analysis",writing:"Map notes finalization"},
+  {gs:"Prelims Full Simulation #6: GS 100 MCQs + CSAT 80 MCQs — Must hit: GS 68%+, CSAT passing (33%)",ee:"EE: Formula recall only",ssc:"CSAT: Included in today's simulation",writing:"Full mock analysis + improvement plan"},
+  {gs:"February FINAL REVISION: Geography + Science speed review (Flash cards, 3 hrs) + CA February complete",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #29 + Analysis",writing:"Month summary + March planning"},
+  {gs:"REST + REVIEW: February complete. Maps memorized? Science solid? Error notebook reviewed?",ee:"EE: REST",ssc:"CSAT: REST",writing:"Rest + plan March in detail"},
+  {gs:"REST + Light CA: February Current Affairs summary (30 min reading)",ee:"EE: Light recall",ssc:"CSAT: 20-Q warm-up only",writing:"CA digest update"},
+],
+"March 2027":[
+  {gs:"History Prelims: Ancient — Pre-History (Paleolithic/Mesolithic/Neolithic sites), Harappan Civilization (Key sites, features, decline)",ee:"EE: Formula recall only (20 min)",ssc:"CSAT: FULL MOCK TEST #30 + Analysis",writing:"Prelims MCQ Practice: 60 History MCQs"},
+  {gs:"Ancient History: Vedic Age (Rig Vedic vs Later Vedic), Mahajanapadas (16 Mahajanapadas list), Magadha Empire, Alexander's Invasion",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension — 10 History passages",writing:"Prelims MCQ Practice: 60 History MCQs"},
+  {gs:"Ancient History: Buddhism (4 Noble Truths, 8-Fold Path, Buddhist Councils, Sects) + Jainism (5 Vows, Mahavira) + Mauryan Empire (Ashoka's Dhamma)",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning — 40 mixed Qs timed",writing:"Prelims MCQ Practice: 60 History MCQs"},
+  {gs:"Ancient History: Post-Mauryan (Kushanas, Satavahanas, Sangam Age) + Gupta Empire (Administration, Art, Science — Golden Age)",ee:"EE: Formula recall only",ssc:"CSAT: Quant Mixed 40 Qs timed",writing:"Prelims MCQ Practice: 60 History MCQs"},
+  {gs:"Ancient History: South Indian Dynasties (Cheras, Cholas, Pandyas, Chalukyas, Pallavas, Rashtrakutas) + Temple Architecture styles",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #31 + Analysis",writing:"Prelims MCQ Practice: 60 History MCQs"},
+  {gs:"Ancient History: Art & Architecture Complete — Stupas (Sanchi, Amaravati), Rock-Cut Caves (Ajanta, Ellora), Temple Styles (Nagara/Dravida/Vesara)",ee:"EE: Formula recall only",ssc:"CSAT: DI Sprint — 20 sets 90 mins",writing:"Prelims MCQ Practice: 60 History MCQs"},
+  {gs:"Ancient History MOCK: 100 MCQs + Medieval History: Delhi Sultanate Overview (Slave/Khilji/Tughlaq dynasties, Alauddin's reforms)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #32 + Analysis",writing:"2 History answers + Error log"},
+  {gs:"Medieval History: Vijayanagara Empire, Bahmani Kingdom, Regional Kingdoms + Bhakti Movement (All key saints, doctrines, social impact)",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning Marathon — 60 Qs 70 mins",writing:"Prelims MCQ Practice: 60 Medieval MCQs"},
+  {gs:"Medieval History: Mughal Empire — Babur to Aurangzeb (Key battles, administration, mansabdari, land revenue, art, architecture)",ee:"EE: Formula recall only",ssc:"CSAT: Quant Marathon — 60 Qs 70 mins",writing:"Prelims MCQ Practice: 60 Medieval MCQs"},
+  {gs:"Medieval History: Sufi Movement (Chishti, Qadiri, Suhrawardi, Naqshbandi orders, key saints) + Maratha Empire (Shivaji, Peshwas, decline)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #33 + Analysis",writing:"Prelims MCQ Practice: 60 Medieval MCQs"},
+  {gs:"Modern History: Company Rule — Regulating Act 1773, Pitt's India Act, Charter Acts (1813/1833/1853), Doctrine of Lapse, 1857 Revolt",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension Sprint — 15 passages 75 mins",writing:"Prelims MCQ Practice: 60 Modern MCQs"},
+  {gs:"Modern History: Reform Movements (Raja Ram Mohan Roy, Brahmo Samaj, Arya Samaj, Theosophical, Prarthana) + Press & Education policies",ee:"EE: Formula recall only",ssc:"CSAT: Decision Making + Interpersonal Skills (50 Qs)",writing:"Prelims MCQ Practice: 60 Modern MCQs"},
+  {gs:"Modern History: Indian National Congress — Formation (1885), Moderates (Gokhale, Mehta), Extremists (Tilak, Lajpat, Bipin), Surat Split (1907)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #34 + Analysis",writing:"Prelims MCQ Practice: 60 Modern MCQs"},
+  {gs:"Modern History: Gandhi Era — Champaran, Kheda, Non-Cooperation, Civil Disobedience, Round Table, Quit India, INA (Subhas Chandra Bose)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #35 + Analysis",writing:"2 History answers + Error log"},
+  {gs:"Polity Deep Dive: Constitutional Amendments Master List (1st to 106th) — All Important Amendments with Article-Change + Impact",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension + Reasoning (50 Qs timed)",writing:"Prelims MCQ Practice: 60 Polity MCQs"},
+  {gs:"Polity: Landmark SC Cases — Kesavananda Bharati, Maneka Gandhi, Minerva Mills, SR Bommai, ADM Jabalpur + Recent SC Judgments 2024-26",ee:"EE: Formula recall only",ssc:"CSAT: Quant + DI (50 Qs timed)",writing:"Prelims MCQ Practice: 60 Polity MCQs"},
+  {gs:"Polity: All Constitutional Bodies + Statutory Bodies + Quasi-Judicial Bodies — Powers, Composition, Independence Issues, Recent News",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #36 + Analysis",writing:"Prelims MCQ Practice: 60 Polity MCQs"},
+  {gs:"Prelims Full Simulation #7: GS 100 MCQs + CSAT 80 MCQs — Target GS 70%+, CSAT 35%+",ee:"EE: Formula recall only",ssc:"CSAT: Included in today's simulation",writing:"Full mock analysis + error log"},
+  {gs:"Mock #7 Analysis — Deep evaluation. Polity + History weak topics targeted restudy (50 Qs per topic)",ee:"EE: Formula recall only",ssc:"CSAT: Mock analysis + comprehension redo",writing:"Weak topic intensive redo"},
+  {gs:"Prelims Full Simulation #8: GS 100 MCQs + CSAT 80 MCQs — Track improvement from Mock #7",ee:"EE: Formula recall only",ssc:"CSAT: Included in today's simulation",writing:"Full mock analysis"},
+  {gs:"Mock #8 Analysis + Current Affairs: February-March 2027 — All subjects complete revision",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #37 + Analysis",writing:"CA notes + weak topic update"},
+  {gs:"Prelims Full Simulation #9: Full 4-hour exam (GS 2hrs + CSAT 2hrs) — Strict conditions, no phone",ee:"EE: Formula recall only",ssc:"CSAT: Included in simulation",writing:"Full mock analysis"},
+  {gs:"Mock #9 Analysis + Weak Area Restudy (Top 5 wrong topics redo with 30 Qs each)",ee:"EE: Formula recall only",ssc:"CSAT: CSAT weak area intensive (60 Qs timed)",writing:"Weak topic notes finalization"},
+  {gs:"Prelims Full Simulation #10: Full 4-hour exam — Target: GS 72%+, CSAT comfortable pass",ee:"EE: Formula recall only",ssc:"CSAT: Included in simulation",writing:"Full mock analysis + month review"},
+  {gs:"Mock #10 Analysis + March Current Affairs complete + All months CA comparison summary",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #38 + Analysis",writing:"CA digest complete"},
+  {gs:"High-Yield Facts Sheet: Top 500 Prelims Facts across all subjects — One sentence per fact — Make this sheet",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #39 + Analysis",writing:"Fact sheet creation"},
+  {gs:"March FINAL REVISION: History + Polity full speed review (Flash cards, 3 hrs) + Fact Sheet review",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #40 + Analysis",writing:"Month summary + April planning"},
+  {gs:"REST + REVIEW: March complete. 10 Mocks done. Score trending upward? Fact sheet ready?",ee:"EE: REST",ssc:"CSAT: REST",writing:"Rest + April detailed plan"},
+  {gs:"REST + Light CA: March Current Affairs summary reading",ee:"EE: Light recall",ssc:"CSAT: 20-Q warm-up",writing:"CA digest update"},
+],
+"April 2027":[
+  {gs:"GS FULL REVISION DAY 1: Ancient + Medieval History — Flash card speed review + 100 MCQ Sprint (75 min) + Error Analysis",ee:"EE: Formula recall only (15 min)",ssc:"CSAT: FULL MOCK TEST #41 + Analysis",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 2: Modern History + World History — Timeline charts, key events chains + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension Sprint (15 passages, 75 min)",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 3: Geography Physical + Climatology + Oceanography — Diagrams + Maps + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning Sprint (50 Qs, 55 min)",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 4: Indian Geography (Drainage + Soils + Vegetation + Maps) — Map marathon + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: Quant Sprint (50 Qs, 55 min)",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 5: Economy (National Income + Banking + Fiscal + External + Schemes) + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: DI Sprint (20 sets, 90 min)",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 6: Agriculture + Industry + Infrastructure + International Economy + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #42 + Analysis",writing:"1 answer + error log"},
+  {gs:"Prelims Full Simulation #11: Full 4-hour exam — GS 100 + CSAT 80 — Target: GS 74%+",ee:"EE: Formula recall only",ssc:"CSAT: Included in simulation",writing:"Full mock analysis"},
+  {gs:"GS FULL REVISION DAY 7: Environment (Biodiversity + Conservation + Pollution + Climate Change + International Agreements) + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: Mock analysis + Comprehension redo",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 8: S&T (Space + Biotech + IT + Defence + Nuclear) + Science (Physics Laws + Chemistry key concepts) + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: Reasoning Mixed Marathon (60 Qs, 70 min)",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 9: Biology (Cell + Genetics + Human Body + Diseases + Nutrition) + Disaster Management + Security + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: Quant Mixed Marathon (60 Qs, 70 min)",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 10: Polity Complete (FR, Parliament, Executive, Judiciary, Federal, Bodies, Amendments, Case Laws) + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #43 + Analysis",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 11: Society (Caste, Women, Population, Urbanization, Globalization) + Art & Culture Complete + 100 MCQ Sprint",ee:"EE: Formula recall only",ssc:"CSAT: Comprehension Sprint (15 passages, 75 min)",writing:"1 answer + error log"},
+  {gs:"GS FULL REVISION DAY 12: Current Affairs (All 2026-2027) — Economy + Environment + Polity + IR + S&T + Appointments + Reports + Awards",ee:"EE: Formula recall only",ssc:"CSAT: Decision Making + Interpersonal (50 Qs)",writing:"1 CA answer + error log"},
+  {gs:"Prelims Full Simulation #12: Full 4-hour exam — Target: GS 76%+, CSAT comfortable",ee:"EE: Formula recall only",ssc:"CSAT: Included in simulation",writing:"Full mock analysis"},
+  {gs:"CSAT INTENSIVE WEEK: CSAT Mock #44 + CSAT Mock #45 — Back to back (2+2 hrs) — Analysis both",ee:"EE: Formula recall only",ssc:"CSAT: 2 FULL MOCKS today",writing:"CSAT strategy notes"},
+  {gs:"Mock #12 Analysis + PYQ Marathon: UPSC Prelims 2015-2018 (GS Paper 1 — 100 Qs each year × 4 years) — Pattern Analysis",ee:"EE: Formula recall only",ssc:"CSAT: CSAT Mocks #46 + #47 (back-to-back)",writing:"PYQ pattern notes"},
+  {gs:"PYQ Marathon: UPSC Prelims 2019-2022 (GS Paper 1 × 4 years) — Solve + Analyse wrong answers",ee:"EE: Formula recall only",ssc:"CSAT: CSAT Mocks #48 + #49 (back-to-back)",writing:"PYQ weak topic identification"},
+  {gs:"Prelims Full Simulation #13: Full 4-hour exam — Target: GS 78%+",ee:"EE: Formula recall only",ssc:"CSAT: CSAT Mock #50 — 20th CSAT Mock Complete ✓",writing:"Full mock analysis"},
+  {gs:"Mock #13 Analysis + PYQ Marathon: UPSC Prelims 2023-2025 (GS Paper 1 × 3 years) — Latest pattern Analysis",ee:"EE: Formula recall only",ssc:"CSAT: CSAT PYQ Marathon (2015-2025) — All 10 years",writing:"PYQ notes + weak areas"},
+  {gs:"High-Yield Facts Sheet REVISION: Top 500 Facts (2 hours) + Weak areas from PYQ analysis (targeted 100 MCQs)",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #51 + Deep Analysis",writing:"Error log final update"},
+  {gs:"Prelims Full Simulation #14: Full 4-hour exam — Target: GS 80%+, CSAT 120+",ee:"EE: Formula recall only",ssc:"CSAT: Included in simulation",writing:"Full mock analysis + improvement plan"},
+  {gs:"Mock #14 Analysis + All Weak Areas FINAL REDO — Last chance to fix patterns",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #52 + Analysis",writing:"Weak topic final notes"},
+  {gs:"GS FINAL RAPID REVISION: Complete Syllabus Flash Card Sprint (All subjects, 3 hrs) — Only read flash cards",ee:"EE: Formula recall only",ssc:"CSAT: FULL MOCK TEST #53 + Analysis",writing:"Flash card review"},
+  {gs:"Prelims Full Simulation #15: Full 4-hour exam — This is your benchmark exam",ee:"EE: Formula recall only",ssc:"CSAT: Included in simulation",writing:"Full mock analysis + final plan"},
+  {gs:"Mock #15 Analysis + Current Affairs FINAL: All 2027 news + April current affairs",ee:"EE: Formula recall only",ssc:"CSAT: CSAT Final Mock #54",writing:"CA final digest"},
+  {gs:"Maps FINAL: India + World — 1 hour each — All important locations, passes, rivers, straits, NPs, Tiger Reserves memorized",ee:"EE: Formula recall only",ssc:"CSAT: Light 20-Q warm-up only",writing:"Map notes final check"},
+  {gs:"ERROR NOTEBOOK FINAL REVIEW: All wrong answers from all mocks — Read once, don't solve. Just review patterns",ee:"EE: Formula recall only",ssc:"CSAT: Light 20-Q warm-up only",writing:"Error pattern final notes"},
+  {gs:"Prelims Full Simulation #16 (FINAL): Full 4-hour exam — Target: GS 80%+, CSAT 120+ — This is IT",ee:"EE: Formula recall only",ssc:"CSAT: Included in simulation",writing:"Final mock analysis"},
+  {gs:"FINAL DAY PREP: Flash Cards (1 hr) + Top 500 Facts (1 hr) + Rest + Confidence Building — READY ✓",ee:"EE: Formula recall only",ssc:"CSAT: Light 15-Q warm-up",writing:"Confidence checklist — You are ready 🔥"},
+],
+"May 2027":[
+  {gs:"DAILY FULL PRELIMS MOCK #1: GS 100 MCQs (2 hrs) + CSAT 80 MCQs (2 hrs) — Full exam conditions — Morning exam slot",ee:"EE: REST — Exam is near",ssc:"CSAT: Included in today's full mock",writing:"Detailed analysis — 2 hrs"},
+  {gs:"Mock Analysis Day 1: Evaluate every wrong answer. Update error log. Top 3 weak topics redo (50 MCQs each)",ee:"EE: REST",ssc:"CSAT: CSAT weak areas (30 Qs targeted)",writing:"Weak topic notes"},
+  {gs:"DAILY FULL PRELIMS MOCK #2: Full 4-hour exam — Track improvement from yesterday. Target: 5 more correct than yesterday",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis + error log"},
+  {gs:"Mock Analysis Day 2 + Current Affairs: Last month news — Economy + Polity + Environment + S&T + IR",ee:"EE: REST",ssc:"CSAT: Light CSAT (20 Qs warm-up)",writing:"CA final notes"},
+  {gs:"DAILY FULL PRELIMS MOCK #3: Full simulation — Focus on time management (don't spend more than 90 sec/Q)",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis — timed answer review"},
+  {gs:"Mock Analysis Day 3 + Weak Area Redo: Top 3 wrong topics × 30 MCQs each",ee:"EE: REST",ssc:"CSAT: CSAT Mock (40 Qs timed)",writing:"Targeted redo"},
+  {gs:"DAILY FULL PRELIMS MOCK #4 + REST: After mock, rest completely. No more study after 6 PM",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis only, then REST"},
+  {gs:"Mock Analysis Day 4 + GS Static Quick Revision: History Flash Cards (1 hr) + Polity Flash Cards (1 hr)",ee:"EE: REST",ssc:"CSAT: Comprehension 5 passages only",writing:"Flash card review"},
+  {gs:"DAILY FULL PRELIMS MOCK #5: Full simulation — This should now feel routine. Natural, calm, sharp",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis + pattern check"},
+  {gs:"Mock Analysis Day 5 + Economy + Environment Flash Cards (2 hrs) + Error Log Review",ee:"EE: REST",ssc:"CSAT: Light 20 Qs warm-up",writing:"Error log review"},
+  {gs:"DAILY FULL PRELIMS MOCK #6: Full simulation — Target GS 82%+",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis"},
+  {gs:"Mock Analysis Day 6 + Geography + Science Flash Cards (2 hrs)",ee:"EE: REST",ssc:"CSAT: CSAT Light Mock (40 Qs)",writing:"Flash card review"},
+  {gs:"DAILY FULL PRELIMS MOCK #7: Full simulation — Time management perfect now",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis"},
+  {gs:"Mock Analysis Day 7 + High-Yield Facts Sheet Final Read (1 hr) + Top 500 Facts revision",ee:"EE: REST",ssc:"CSAT: Light 20 Qs warm-up",writing:"Facts sheet review"},
+  {gs:"DAILY FULL PRELIMS MOCK #8: Full simulation — Morning slot, exam conditions",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis"},
+  {gs:"Mock Analysis Day 8 + Current Affairs: Final comprehensive CA review — All 2026-2027 events in one sweep",ee:"EE: REST",ssc:"CSAT: CSAT Light Mock (40 Qs)",writing:"Final CA notes"},
+  {gs:"DAILY FULL PRELIMS MOCK #9: Full simulation",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis"},
+  {gs:"Mock Analysis Day 9 + Maps Final: India + World locations (1 hr each)",ee:"EE: REST",ssc:"CSAT: Light 20 Qs warm-up",writing:"Map final check"},
+  {gs:"DAILY FULL PRELIMS MOCK #10: Full simulation — 10 daily mocks complete",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis + celebration of milestone 🎯"},
+  {gs:"REST DAY: No mocks today. Light reading only (newspaper + flash cards). Eat well. Sleep 8 hrs.",ee:"EE: REST",ssc:"CSAT: REST",writing:"Light reading only"},
+  {gs:"DAILY FULL PRELIMS MOCK #11: Back refreshed — This rest benefit should show in score",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis"},
+  {gs:"Mock Analysis Day 11 + Weak Area FINAL: Last targeted MCQ practice for bottom 3 topics",ee:"EE: REST",ssc:"CSAT: CSAT Mock (40 Qs timed)",writing:"Final weak area notes"},
+  {gs:"DAILY FULL PRELIMS MOCK #12: Full simulation — Confidence is at peak",ee:"EE: REST",ssc:"CSAT: Included in simulation",writing:"Analysis"},
+  {gs:"REST DAY: 2 days of rest. Eat well, sleep well, exercise lightly. Review only flash cards (30 min max)",ee:"EE: REST",ssc:"CSAT: REST",writing:"Flash cards 30 min only"},
+  {gs:"REST DAY: Final rest day. No mock today. Read newspaper. Review Top 500 facts (30 min). Relax.",ee:"EE: REST",ssc:"CSAT: REST",writing:"Top 500 facts — final read"},
+  {gs:"PRE-EXAM DAY: Pack admit card, ID proof, stationery. Light revision: flash cards only (1 hr). Sleep by 10 PM.",ee:"EE: REST",ssc:"CSAT: REST",writing:"Pack exam material. Sleep early."},
+  {gs:"🏆 UPSC PRELIMS EXAM DAY — GS Paper 1 (9:30 AM–11:30 AM) + GS Paper 2/CSAT (2:30 PM–4:30 PM) — YOU ARE READY 🔥",ee:"EE: EXAM DAY",ssc:"CSAT: EXAM DAY",writing:"YOU HAVE WORKED FOR THIS. GO SHOW THEM. 🔥🇮🇳"},
+  {gs:"POST EXAM: REST. Don't discuss answers. Don't check keys. Just rest. You've done your best.",ee:"EE: REST",ssc:"CSAT: REST",writing:"Rest. You deserve it. 🏆"},
+  {gs:"POST EXAM DAY 2: Light reading, walks, family time. Result will come when it comes. You gave everything.",ee:"EE: REST",ssc:"CSAT: REST",writing:"Relax. Celebrate the journey. 🎯"},
+  {gs:"POST EXAM DAY 3: Begin planning next phase — if cleared, Mains prep mode. SSC CGL results follow up.",ee:"EE: REST",ssc:"CSAT: REST",writing:"Next phase planning"},
+],
+};
 
-// ── DATA ──────────────────────────────────────────────────────────────────
-const MONTHS=["June 2026","July 2026","August 2026","September 2026","October 2026","November 2026","December 2026","January 2027","February 2027","March 2027","April 2027"];
-const THEMES={"June 2026":"GS1: Ancient India + Culture | EE: Circuit Theory | SSC: Arithmetic","July 2026":"GS1: Modern History + World History + Geography | EE: Signals & Systems","August 2026":"GS2: Polity + Governance + IR | EE: Analog + Digital Electronics","September 2026":"GS3: Economy + Agriculture | EE: Energy Conversion + Power Electronics","October 2026":"GS3: Environment + S&T + Security | EE: Control + Measurement + Power Systems","November 2026":"GS4: Ethics + Essay + English | EE: Communication + Full Revision","December 2026":"Prelims Revision Cycle 1 | GS1–4 Static + EE Formulas","January 2027":"Prelims Revision Cycle 2 | GS3 + GS4 Strengthening | EE Maintenance","February 2027":"Prelims Mock Month | Full GS tests + CSAT + EE Maintenance","March 2027":"Revision Cycle 3 | GS Static + Test Series + CSAT Mastery","April 2027":"Final Prelims Push | Rapid Revision + Mock Simulations"};
+const MONTHS=["June 2026","July 2026","August 2026","September 2026","October 2026","November 2026","December 2026","January 2027","February 2027","March 2027","April 2027","May 2027"];
+const THEMES={"June 2026":"GS1: Ancient India + Culture | EE: Circuit Theory + Signals | CGL Tier 1","July 2026":"GS2: Polity + Governance + IR | EE: Paper 2 Start (Control + Microprocessors) | CGL Tier 1+2","August 2026":"GS3: Economy + Agriculture + S&T | EE: Paper 2 + All Mocks | CSAT Complete","September 2026":"GS1: Geography + GS3: Environment + Security | EE: PYQ Mode | CSAT Complete","October 2026":"GS4: Ethics + Case Studies | All 4 GS Mains Mocks | EE Final Mocks | CGL Complete","November 2026":"Complete Syllabus Revision | 8 GS Mains Mocks | EE Final Mocks | CA June–Nov Revised","December 2026":"Prelims Phase: Polity + Environment + S&T + Science | CSAT Mocks Start","January 2027":"Prelims: Economy + Agriculture + Disaster + Security | CSAT Intensive","February 2027":"Prelims: Geography + Physical Science | 5 Full Prelims Simulations","March 2027":"Prelims: History + Polity Deep Dive | 10 Mock Tests | PYQ Analysis","April 2027":"Full GS Prelims Revision + 20 CSAT Mocks + PYQ Marathon | 16 Full Simulations","May 2027":"DAILY FULL PRELIMS MOCK + Weak Area Fixing + EXAM DAY 🔥"};
 
 const TASKS=[
-  {id:"ca",  icon:"📰",label:"Current Affairs",defaultTarget:0.5,
-   topics:{
-    "June 2026":"Govt schemes, appointments, international events",
-    "July 2026":"Bills, court judgments, bilateral relations",
-    "August 2026":"SC orders, Parliamentary sessions, diplomatic visits",
-    "September 2026":"RBI decisions, Budget news, economic indices",
-    "October 2026":"Climate summits, new tech launches, security incidents",
-    "November 2026":"Ethical controversies, governance failures",
-    "December 2026":"Skim headlines — 20 min. Focus on Oct–Dec affairs",
-    "January 2027":"Full coverage — Dec–Jan affairs are high Prelims relevance",
-    "February 2027":"Skim only — 15 min. Focus on mocks",
-    "March 2027":"Full coverage — Prelims is ~6 weeks away",
-    "April 2027":"Full 1 hour — Jan–Apr affairs most likely tested"
-   }},
-  {id:"gs",  icon:"📚",label:"GS Main Topic",defaultTarget:2.5,
-   topics:{
-    "June 2026":"Ancient India: Sources → Archaeology → Indus Valley → Vedic Age → Buddhism → Jainism → Mauryan → Gupta → Sangam → Delhi Sultanate → Mughal → Bhakti/Sufi",
-    "July 2026":"Modern History: Company rule → 1857 → Reform movements → Early nationalism → Gandhi era → Quit India → Post-independence | World History: World Wars → Cold War | Geography: Plate tectonics",
-    "August 2026":"Polity: Constitutional history → FR → DPSP → President → Parliament → SC/HC → Federalism → Panchayati Raj → Constitutional bodies → RTI → Welfare schemes → Pressure groups → India–neighbours → UN",
-    "September 2026":"Economy: National income → Inflation → Monetary policy → Banking → Fiscal policy → Taxation → Growth → BoP → Trade | Agriculture: Cropping patterns → Irrigation → MSP → PDS → Land reforms",
-    "October 2026":"Environment: Ecology → Biodiversity → Climate change → Pollution → Protected areas | Disaster management | Internal security → Cyber security → Money laundering | S&T: Space → Biotech → AI | Society: Diversity → Urbanization",
-    "November 2026":"GS4 Ethics: Human values → Attitude → EI → Moral thinkers (India+World) → Public service values → Integrity → Corruption → Corporate governance → Case studies | Essay writing practice",
-    "December 2026":"Revision Cycle 1: Ancient+Medieval+Modern history → Art & Culture → World history → Geography → Polity full sweep → Economy → Environment → S&T → Security → Current affairs: schemes+reports+indices",
-    "January 2027":"Revision Cycle 2: Economy → Agriculture → Environment → S&T → Security → Disaster mgmt → Polity → History → Geography → Current affairs",
-    "February 2027":"Mock tests + weak area repair: Polity PYQs → Economy PYQs → Environment PYQs → History PYQs → Geography PYQs → Full GS mocks (4 this month)",
-    "March 2027":"Revision Cycle 3: Polity → History → Geography → Economy → Environment → S&T → Security → Society → IR → Current affairs consolidation",
-    "April 2027":"Rapid revision: Ancient → Medieval → Modern → Culture → Geography → Polity → Economy → Environment → S&T → Security → Current affairs → Maps → Schemes → Indices → PYQ marathon"
-   }},
-  {id:"ee",  icon:"⚡",label:"EE Optional",defaultTarget:2.5,
-   topics:{
-    "June 2026":"Circuit Theory: Components → KCL/KVL → Nodal/Mesh analysis → Superposition → Thevenin/Norton → Transients (RL/RC/RLC) → Phasors → Power → Three-phase → Two-port networks",
-    "July 2026":"Signals & Systems: Signal types → LTI systems → Convolution → Fourier series → Fourier/Laplace/Z transforms → Transfer function → Sampling theorem → DFT/FFT",
-    "August 2026":"Analog Electronics: Diode → BJT → JFET/MOSFET → Amplifiers → Op-amp → Filters → Oscillators | Digital Electronics: Boolean algebra → Logic gates → Minimization → Combinational → Sequential → ADC/DAC",
-    "September 2026":"Energy Conversion: DC machines → Transformers → Induction machines → Synchronous machines | Power Electronics: Thyristors → Rectifiers → Choppers → Inverters → DC-DC converters",
-    "October 2026":"Control Systems: Block diagrams → Routh-Hurwitz → Root locus → Bode/Polar plots → Nyquist → PID → State variables | Measurement: CRO → Transducers → LVDT | Power Systems: Load flow → Fault analysis → Protection",
-    "November 2026":"Communication: AM/FM/DSB/SSB → PCM → Digital modulation (ASK/PSK/FSK) → Error coding → Information theory | Microprocessors: CPU → Interrupts → I/O interfacing | Full EE revision",
-    "December 2026":"Revision: Circuit theory → Signals → EM theory → Analog → Digital → Energy conversion → Power electronics → Communication → Control → Microprocessors → Measurement → Power systems → Protection formulas",
-    "January 2027":"EE Maintenance: Formula revision + numerical practice alternating daily. Focus on weak chapters from mock analysis.",
-    "February 2027":"EE Light Maintenance: Formula sheet revision + 10 mixed numericals per day. No new topics.",
-    "March 2027":"EE Paper revision: Paper I → Paper II → PYQ revision → Mock papers → Weak chapter redo → Analysis",
-    "April 2027":"Formula sheet ONLY — no new topics. Light revision to keep concepts fresh before exam."
-   }},
-  {id:"writing",icon:"✍️",label:"Answer Writing",defaultTarget:1.5,
-   topics:{
-    "June 2026":"2 GS answers (150 words) + 1 micro-outline. Focus on structure: intro–body–conclusion",
-    "July 2026":"2 GS answers (200 words) + 1 outline. Practice intro/conclusion quality",
-    "August 2026":"2 GS2 answers (250 words) + 1 outline. Use cases and examples. Attempt 2 Mains test series tests",
-    "September 2026":"2 GS3 answers with data + 1 outline. Make fact sheets. Attempt 1 full GS3 mock",
-    "October 2026":"2 GS answers + diagrams/flowcharts. Attempt 2 full Mains tests. Start diagrams file",
-    "November 2026":"2 GS4/Ethics answers + 1 outline. Write 2 full essays this month (1500–2000 words). Attempt 1 Ethics paper mock",
-    "December 2026":"1 GS answer + error log. Mains test series: 1 full GS1 + 1 full GS2 test",
-    "January 2027":"1 GS answer + error log. Mains test series: 1 full GS3 + 1 GS4 test",
-    "February 2027":"1 GS answer + error log. Every wrong mock answer → error notebook",
-    "March 2027":"2 GS answers + 1 outline. Condense notes to single-page topic summaries",
-    "April 2027":"2 GS answers + 1 outline. Last week: only revise short notes + error notebook. No new mocks after Day 25"
-   }},
-  {id:"ssc",  icon:"🧮",label:"SSC / CSAT",defaultTarget:2,
-   topics:{
-    "June 2026":"Arithmetic: Number system → HCF/LCM → Simplification → Fractions → Ratio → Percentage → Average → Profit/Loss → SI/CI → Time-Work → Pipes → TSD → Mensuration → Algebra",
-    "July 2026":"Quant speed drills: Percentage → Ratio → P&L → SI/CI → Time-Work → TSD → Mixtures → Mensuration | Reasoning: Analogy → Classification → Coding → Direction → Blood relations → Venn diagrams | English: Vocab → RC",
-    "August 2026":"Reasoning: Analogy → Classification → Coding → Series → Direction → Blood relations → Syllogism → Seating | English: Vocab → Antonyms/Synonyms → Error spotting → Sentence improvement → Active/Passive → RC",
-    "September 2026":"Quant mixed + CSAT: Comprehension → Reasoning → Time-Work → SI-CI → Permutations → Probability → DI",
-    "October 2026":"CSAT peak: Full comprehension → Reasoning → Work → SI-CI → Permutations → Probability → Algebra → DI | Decision making → Argument analysis",
-    "November 2026":"Mixed revision: Arithmetic → Reasoning → English → DI | CSAT passage drills | SSC mock tests",
-    "December 2026":"CSAT: Comprehension → Reasoning → Work → SI-CI → Permutations → Probability → DI | SSC: Quant → Reasoning → English revision + mocks",
-    "January 2027":"CSAT: Comprehension → Reasoning → Work → SI-CI → Permutations → Probability → DI | Quant + Reasoning + English speed drills",
-    "February 2027":"CSAT full tests (3 this month) + analysis | SSC mixed tests | Speed and accuracy drills",
-    "March 2027":"CSAT mastery: Full tests + analysis | SSC mixed test | Current affairs quiz | Speed drills",
-    "April 2027":"CSAT peak: Full tests + analysis | Speed + accuracy drills | DI mixed | Quant mixed | Reasoning mixed"
-   }},
-  {id:"pyq",  icon:"📝",label:"PYQ Practice",defaultTarget:1,
-   topics:{
-    "June 2026":"GS PYQs: Ancient History + Art & Culture (topic-wise). EE: Circuit theory PYQs",
-    "July 2026":"GS PYQs: Modern History + Geography. EE: Signals & Systems PYQs",
-    "August 2026":"GS PYQs: Polity + Governance. EE: Analog + Digital Electronics PYQs",
-    "September 2026":"GS PYQs: Economy + Agriculture. EE: Energy Conversion + Power Electronics PYQs",
-    "October 2026":"GS PYQs: Environment + S&T + Security. EE: Control + Power Systems PYQs",
-    "November 2026":"GS PYQs: Ethics + Essay topics. EE: Communication + Microprocessor PYQs",
-    "December 2026":"PYQ sweep: All subjects. EE: Mixed PYQ mock papers",
-    "January 2027":"PYQ topic-wise tracker: Mark which topics have most questions. EE: Formula + PYQ alternating",
-    "February 2027":"PYQ marathon: Subject-wise + full mock analysis. EE: PYQ sets",
-    "March 2027":"PYQ consolidation + pattern analysis. EE: Mock papers + analysis",
-    "April 2027":"PYQ marathon: All years. EE: Formula sheet revision only"
-   }}
+  {id:"ca",  icon:"📰",label:"Current Affairs",defaultTarget:0.5},
+  {id:"gs",  icon:"📚",label:"GS Main Topic",defaultTarget:2.5},
+  {id:"ee",  icon:"⚡",label:"EE Optional",defaultTarget:2.5},
+  {id:"writing",icon:"✍️",label:"Answer Writing",defaultTarget:1.5},
+  {id:"ssc", icon:"🧮",label:"SSC / CSAT",defaultTarget:2},
+  {id:"pyq", icon:"📝",label:"PYQ Practice",defaultTarget:1},
 ];
+
+
+// ── STUDY DAY SETTINGS ────────────────────────────────────────────────────
+function getStudyStartDate(){
+  // Returns the date the user considers "Day 1" — default June 1 2026
+  const saved = ls("upsc-study-start");
+  return saved ? new Date(saved) : new Date(2026, 5, 1); // June 1 2026
+}
+
+function getActualStudyDay(){
+  // Returns which day of the plan we are on based on start date
+  const start = getStudyStartDate();
+  const now = new Date();
+  start.setHours(0,0,0,0); now.setHours(0,0,0,0);
+  const diff = Math.floor((now - start) / (1000*60*60*24));
+  return Math.max(1, diff + 1);
+}
+
+function getPlanDayForDate(date){
+  // Given a date, return which plan day number it is
+  const start = getStudyStartDate();
+  const d = new Date(date); d.setHours(0,0,0,0);
+  start.setHours(0,0,0,0);
+  const diff = Math.floor((d - start) / (1000*60*60*24));
+  return Math.max(1, diff + 1);
+}
+
+function getPlanMonthAndDay(planDayNum){
+  // Convert plan day number → {month, dayOfMonth}
+  const start = getStudyStartDate();
+  const target = new Date(start);
+  target.setDate(start.getDate() + planDayNum - 1);
+  const monthName = target.toLocaleString('default', {month:'long'});
+  const year = target.getFullYear();
+  const month = `${monthName} ${year}`;
+  const dayOfMonth = target.getDate();
+  return {month, dayOfMonth, date: target};
+}
+
+function getPendingDays(){
+  // Returns array of plan day numbers that have incomplete tasks from past days
+  const pending = [];
+  const today = new Date(); today.setHours(0,0,0,0);
+  const start = getStudyStartDate();
+  const daysSinceStart = Math.floor((today - start) / (1000*60*60*24));
+  
+  // Check last 14 days for incomplete tasks
+  for(let i = Math.max(0, daysSinceStart - 14); i < daysSinceStart; i++){
+    const checkDate = new Date(start);
+    checkDate.setDate(start.getDate() + i);
+    const key = `${checkDate.getFullYear()}-${checkDate.getMonth()+1}-${checkDate.getDate()}`;
+    const completed = getCompleted()[key] || {};
+    const doneCount = TASKS.filter(t => completed[t.id]).length;
+    if(doneCount < TASKS.length){
+      const planDay = i + 1;
+      const {month, dayOfMonth} = getPlanMonthAndDay(planDay);
+      const info = getDayInfo(month, dayOfMonth);
+      if(info.type !== 'rest'){
+        pending.push({
+          planDay, key, completed: doneCount, total: TASKS.length,
+          month, dayOfMonth, info, date: checkDate
+        });
+      }
+    }
+  }
+  return pending.slice(-3); // Show max 3 pending days
+}
 
 const MOTIVATIONS=["5 attempts. Each one built you. This is the one that counts. 🔥","The IAS hall has your name on it. Keep going. 💪","You know more than most aspirants ever will. Trust it.","One more day of discipline. One day closer. ⚡","Your 20s weren't wasted — they were invested. 📈","The exam tests knowledge. You have that. Now show it.","Resilience is your superpower. 5 attempts prove it."];
 
@@ -368,13 +681,18 @@ function todayKey(){const n=new Date();return`${n.getFullYear()}-${n.getMonth()+
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function getCurrentMonthIdx(){const n=new Date();const cur=`${n.toLocaleString('default',{month:'long'})} ${n.getFullYear()}`;return MONTHS.indexOf(cur)}
-function getCurrentMonth(){const i=getCurrentMonthIdx();return i>=0?MONTHS[i]:MONTHS[0]}
 function formatTime(secs){const h=Math.floor(secs/3600);const m=Math.floor((secs%3600)/60);const s=secs%60;if(h>0)return`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;return`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
 function formatHM(secs){const h=Math.floor(secs/3600);const m=Math.floor((secs%3600)/60);return`${h}h ${m}m`}
+function getDaysInMonth(month){return{"June 2026":30,"July 2026":31,"August 2026":31,"September 2026":30,"October 2026":31,"November 2026":30,"December 2026":31,"January 2027":30,"February 2027":29,"March 2027":29,"April 2027":29,"May 2027":30}[month]||30}
 
-function getDaysInMonth(month){return{"June 2026":30,"July 2026":31,"August 2026":31,"September 2026":30,"October 2026":31,"November 2026":30,"December 2026":31,"January 2027":31,"February 2027":28,"March 2027":31,"April 2027":30}[month]||30}
-function getDayType(month,day){if(month==="February 2027"){if([7,14,21,28].includes(day))return"rest";return"study";}const t=getDaysInMonth(month);const rest=t===30?[10,20,30]:t===28?[7,14,21,28]:[10,20,31];if(rest.includes(day))return"rest";if([7,14,21,28].includes(day))return"revision";return"study"}
-function getDayData(month,day){const type=getDayType(month,day);if(type==="rest")return{type:"rest",gs:"🛑 REST DAY — No study, no guilt.",ee:"🛑 REST DAY",ssc:"🛑 REST DAY",writing:"Relax. Sleep well. You earned it."};if(type==="revision")return{type:"revision",gs:"Revision + PYQ set for this block",ee:"EE formula revision + 10 mixed numericals",ssc:"Timed sectional test + error notebook",writing:"Revise notes + 2 answers + 1 diagram"};return{type:"study"}}
+function getDayInfo(month, day){
+  const plan = DAILY_PLAN[month];
+  if(!plan || day < 1 || day > plan.length) return {type:"study", gs:"—", ee:"—", ssc:"—", writing:"—"};
+  const d = plan[day-1];
+  const isRest = d.gs.includes("REST DAY");
+  const isRevision = d.gs.startsWith("REVISION:");
+  return {type: isRest?"rest": isRevision?"revision":"study", ...d};
+}
 
 function getGoals(){try{return JSON.parse(ls("upsc-goals")||"null")||Object.fromEntries(TASKS.map(t=>[t.id,t.defaultTarget]))}catch(e){return Object.fromEntries(TASKS.map(t=>[t.id,t.defaultTarget]))}}
 function getCompleted(){try{return JSON.parse(ls("upsc-completed")||"{}")}catch(e){return{}}}
@@ -382,7 +700,7 @@ function getTimers(){try{return JSON.parse(ls("upsc-timers-"+todayKey())||"{}")}
 function saveTimers(obj){lsSet("upsc-timers-"+todayKey(),JSON.stringify(obj))}
 
 // ── TIMER STATE ───────────────────────────────────────────────────────────
-let timerState={};    // {taskId: {elapsed, running, startedAt}}
+let timerState={};
 let timerInterval=null;
 let calMonthIdx=0;
 let noteOpen=false;
@@ -391,44 +709,27 @@ function loadTimerState(){
   const saved=getTimers();
   TASKS.forEach(t=>{
     const s=saved[t.id]||{elapsed:0,running:false,startedAt:null};
-    // KEY FIX: if it was running when page closed, calculate elapsed from startedAt timestamp
-    if(s.running && s.startedAt){
-      const extraElapsed=Math.floor((Date.now()-s.startedAt)/1000);
-      timerState[t.id]={elapsed:(s.elapsed||0)+extraElapsed, running:true, startedAt:Date.now()};
+    if(s.running&&s.startedAt){
+      const extra=Math.floor((Date.now()-s.startedAt)/1000);
+      timerState[t.id]={elapsed:(s.elapsed||0)+extra,running:true,startedAt:Date.now()};
     } else {
-      timerState[t.id]={elapsed:s.elapsed||0, running:false, startedAt:null};
+      timerState[t.id]={elapsed:s.elapsed||0,running:false,startedAt:null};
     }
   });
-  // restart interval if any timer was running
   const anyRunning=TASKS.some(t=>timerState[t.id]&&timerState[t.id].running);
-  if(anyRunning){
-    if(timerInterval)clearInterval(timerInterval);
-    timerInterval=setInterval(tickTimers,1000);
-  }
+  if(anyRunning){if(timerInterval)clearInterval(timerInterval);timerInterval=setInterval(tickTimers,1000);}
 }
 
 function persistTimers(){
   const toSave={};
-  TASKS.forEach(t=>{
-    toSave[t.id]={
-      elapsed:timerState[t.id].elapsed,
-      running:timerState[t.id].running,
-      startedAt:timerState[t.id].startedAt||null
-    };
-  });
+  TASKS.forEach(t=>{toSave[t.id]={elapsed:timerState[t.id].elapsed,running:timerState[t.id].running,startedAt:timerState[t.id].startedAt||null}});
   saveTimers(toSave);
 }
 
 function startTimer(taskId){
-  // stop any running timer first
-  TASKS.forEach(t=>{
-    if(timerState[t.id]&&timerState[t.id].running){
-      stopTimer(t.id);
-    }
-  });
-  timerState[taskId].running=true;
-  timerState[taskId].startedAt=Date.now();
-  persistTimers(); // save running state immediately
+  TASKS.forEach(t=>{if(timerState[t.id]&&timerState[t.id].running)stopTimer(t.id)});
+  timerState[taskId].running=true;timerState[taskId].startedAt=Date.now();
+  persistTimers();
   if(timerInterval)clearInterval(timerInterval);
   timerInterval=setInterval(tickTimers,1000);
   renderToday();
@@ -436,22 +737,16 @@ function startTimer(taskId){
 
 function stopTimer(taskId){
   if(!timerState[taskId]||!timerState[taskId].running)return;
-  const elapsed=Math.floor((Date.now()-timerState[taskId].startedAt)/1000);
-  timerState[taskId].elapsed+=elapsed;
-  timerState[taskId].running=false;
-  timerState[taskId].startedAt=null;
+  timerState[taskId].elapsed+=Math.floor((Date.now()-timerState[taskId].startedAt)/1000);
+  timerState[taskId].running=false;timerState[taskId].startedAt=null;
   persistTimers();
-  const anyRunning=TASKS.some(t=>timerState[t.id]&&timerState[t.id].running);
-  if(!anyRunning&&timerInterval){clearInterval(timerInterval);timerInterval=null;}
+  if(!TASKS.some(t=>timerState[t.id]&&timerState[t.id].running)){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
   renderToday();
 }
 
 function resetTimer(taskId){
-  stopTimer(taskId);
-  timerState[taskId].elapsed=0;
-  timerState[taskId].startedAt=null;
-  persistTimers();
-  renderToday();
+  stopTimer(taskId);timerState[taskId].elapsed=0;timerState[taskId].startedAt=null;
+  persistTimers();renderToday();
 }
 
 function tickTimers(){
@@ -462,36 +757,44 @@ function tickTimers(){
       el.textContent=formatTime(live);
     }
   });
-  persistTimers(); // save every second so background kill doesn't lose data
-  updateSummary();
+  persistTimers();updateSummary();
 }
 
 // ── RENDER TODAY ──────────────────────────────────────────────────────────
 function renderToday(){
   const now=new Date();
-  const day=now.getDate();
-  const mIdx=getCurrentMonthIdx();
-  const month=mIdx>=0?MONTHS[mIdx]:MONTHS[0];
-  const data=getDayData(month,day);
+  // Use plan-based day (supports offset from June 1)
+  const planDay = getActualStudyDay();
+  const {month, dayOfMonth: day} = getPlanMonthAndDay(planDay);
+  const dayInfo=getDayInfo(month,day);
   const completed=getCompleted();
   const tasks=completed[todayKey()]||{};
   const doneCount=TASKS.filter(t=>tasks[t.id]).length;
   const pct=Math.round(doneCount/TASKS.length*100);
 
-  // ring
   document.getElementById("ring").style.background=`conic-gradient(#FF6B1A ${pct*3.6}deg,rgba(255,255,255,0.1) 0deg)`;
   document.getElementById("ringPct").textContent=pct+"%";
 
-  // badge
   const badge=document.getElementById("dayBadge");
-  const typeColor=data.type==="rest"?"#2E7D32":data.type==="revision"?"#D4A017":"#FF6B1A";
-  const typeLabel=data.type==="rest"?"REST DAY":data.type==="revision"?"REVISION DAY":"STUDY DAY";
-  badge.textContent=`Day ${day} — ${typeLabel}`;
+  const typeColor=dayInfo.type==="rest"?"#2E7D32":dayInfo.type==="revision"?"#D4A017":"#FF6B1A";
+  const typeLabel=dayInfo.type==="rest"?"REST DAY":dayInfo.type==="revision"?"REVISION DAY":"STUDY DAY";
+  const calDateStr=now.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  badge.textContent=`Plan Day ${planDay} (${month.split(' ')[0]} ${day}) — ${typeLabel}`;
   badge.style.color=typeColor;badge.style.borderColor=typeColor;badge.style.background=typeColor+"18";
 
   const goals=getGoals();
   const list=document.getElementById("tasklist");
   list.innerHTML="";
+
+  // Map task id to today's specific topic from PDF
+  const topicMap={
+    ca: "Current affairs: Govt schemes, appointments, international events — 30 min",
+    gs: dayInfo.gs,
+    ee: dayInfo.ee,
+    writing: dayInfo.writing,
+    ssc: dayInfo.ssc,
+    pyq: `PYQ practice — ${month} focus`,
+  };
 
   TASKS.forEach(t=>{
     const done=!!tasks[t.id];
@@ -500,7 +803,7 @@ function renderToday(){
     const targetSecs=Math.round((goals[t.id]||t.defaultTarget)*3600);
     const barPct=Math.min(100,Math.round(liveElapsed/targetSecs*100));
     const barColor=barPct>=100?"#4CAF50":ts.running?"#FFD54F":"#FF6B1A";
-    const topicText=t.topics[month]||"See monthly plan for today's topic";
+    const topic=topicMap[t.id]||"—";
 
     const card=document.createElement("div");
     card.className="task-card"+(done?" done":"")+(ts.running?" running":"");
@@ -510,7 +813,7 @@ function renderToday(){
         <div class="tc-icon">${t.icon}</div>
         <div class="tc-info">
           <div class="tc-label">${t.label}</div>
-          <div class="tc-topic">${topicText}</div>
+          <div class="tc-topic">${topic}</div>
         </div>
       </div>
       <div class="timer-row">
@@ -523,49 +826,94 @@ function renderToday(){
           ?`<button class="timer-btn stop" onclick="stopTimer('${t.id}')">⏸ Stop</button>`
           :`<button class="timer-btn start" onclick="startTimer('${t.id}')">▶ Start</button>`}
         ${liveElapsed>0&&!ts.running?`<button class="timer-btn reset" onclick="resetTimer('${t.id}')">↺</button>`:""}
-      </div>
-    `;
+      </div>`;
     list.appendChild(card);
   });
 
   updateSummary();
   updateProgressTab(doneCount,pct);
   document.getElementById("noteArea").value=ls("upsc-note-"+todayKey())||"";
+  renderPendingSection();
+}
+
+function renderPendingSection(){
+  const pending = getPendingDays();
+  let container = document.getElementById("pendingSection");
+  if(!container){
+    container = document.createElement("div");
+    container.id = "pendingSection";
+    const list = document.getElementById("tasklist");
+    list.parentNode.insertBefore(container, list.nextSibling);
+  }
+  if(pending.length === 0){ container.innerHTML=""; return; }
+  
+  let html2 = `<div class="sec-label" style="margin-top:16px;color:#e74c3c">⚠️ PENDING FROM PREVIOUS DAYS</div>`;
+  pending.forEach(p => {
+    const incomplete = TASKS.filter(t => !p.completed[t.id]);
+    const pct2 = Math.round((p.completed / p.total) * 100);
+    const dateStr = p.date.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+    html2 += `
+    <div style="background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.35);border-radius:14px;padding:12px 13px;margin-bottom:9px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div>
+          <span style="font-size:12px;font-weight:bold;color:#e74c3c">Plan Day ${p.planDay}</span>
+          <span style="font-size:10px;color:var(--muted);margin-left:6px">${dateStr} · ${p.month.split(' ')[0]} ${p.dayOfMonth}</span>
+        </div>
+        <span style="font-size:10px;color:#e74c3c;font-weight:bold">${p.completed}/${p.total} done · ${pct2}%</span>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:99px;height:3px;margin-bottom:8px;overflow:hidden">
+        <div style="height:100%;background:#e74c3c;border-radius:99px;width:${pct2}%"></div>
+      </div>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:6px">📋 Pending tasks:</div>`;
+    
+    // Show incomplete tasks compactly
+    TASKS.forEach(t => {
+      const done = !!(p.completed && getCompleted()[p.key] && getCompleted()[p.key][t.id]);
+      if(!done){
+        html2 += `
+        <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <div onclick="markPendingDone('${p.key}','${t.id}')" style="width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(231,76,60,.6);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px"></div>
+          <span style="font-size:11px">${t.icon}</span>
+          <span style="font-size:11px;color:rgba(255,255,255,.7);flex:1">${t.label}</span>
+        </div>`;
+      }
+    });
+    html2 += `</div>`;
+  });
+  container.innerHTML = html2;
+}
+
+function markPendingDone(key, taskId){
+  const all = getCompleted();
+  if(!all[key]) all[key] = {};
+  all[key][taskId] = true;
+  lsSet("upsc-completed", JSON.stringify(all));
+  renderPendingSection();
+  renderToday(); // refresh ring
 }
 
 function updateSummary(){
   const goals=getGoals();
   const completed=getCompleted();
   const tasks=completed[todayKey()]||{};
-  let totalSecs=0;
-  let html="";
+  let totalSecs=0,html="";
   TASKS.forEach(t=>{
     const ts=timerState[t.id]||{elapsed:0,running:false};
     const live=ts.running?ts.elapsed+Math.floor((Date.now()-ts.startedAt)/1000):ts.elapsed;
     totalSecs+=live;
     const target=(goals[t.id]||t.defaultTarget)*3600;
     const remaining=Math.max(0,target-live);
-    const done=!!tasks[t.id];
-    html+=`<div class="summary-row">
-      <span class="s-label">${t.icon} ${t.label}</span>
-      <span><span class="s-val">${formatHM(live)}</span><span class="s-target"> / ${goals[t.id]||t.defaultTarget}h ${remaining>0?'('+formatHM(remaining)+' left)':'✓'}</span></span>
-    </div>`;
+    html+=`<div class="summary-row"><span class="s-label">${t.icon} ${t.label}</span><span><span class="s-val">${formatHM(live)}</span><span class="s-target"> / ${goals[t.id]||t.defaultTarget}h ${remaining>0?'('+formatHM(remaining)+' left)':'✓'}</span></span></div>`;
   });
-  html+=`<div class="summary-row" style="margin-top:4px;border-top:1px solid rgba(255,255,255,.15);padding-top:8px">
-    <span style="font-weight:bold">Total studied</span>
-    <span class="s-val">${formatHM(totalSecs)}</span>
-  </div>`;
+  html+=`<div class="summary-row" style="margin-top:4px;border-top:1px solid rgba(255,255,255,.15);padding-top:8px"><span style="font-weight:bold">Total studied</span><span class="s-val">${formatHM(totalSecs)}</span></div>`;
   document.getElementById("summaryCard").innerHTML=html;
-  // update stats tab
   document.getElementById("progTimeVal").textContent=formatHM(totalSecs);
 }
 
 function toggleTask(id){
   const all=getCompleted();const key=todayKey();
-  if(!all[key])all[key]={};
-  all[key][id]=!all[key][id];
-  lsSet("upsc-completed",JSON.stringify(all));
-  renderToday();
+  if(!all[key])all[key]={};all[key][id]=!all[key][id];
+  lsSet("upsc-completed",JSON.stringify(all));renderToday();
 }
 
 function toggleNote(){
@@ -577,20 +925,41 @@ function toggleNote(){
 function saveNote(){lsSet("upsc-note-"+todayKey(),document.getElementById("noteArea").value)}
 
 // ── GOALS ─────────────────────────────────────────────────────────────────
+function saveStartDate(){
+  const input = document.getElementById("startDateInput");
+  if(!input.value){ alert("Please pick a date first"); return; }
+  lsSet("upsc-study-start", new Date(input.value).toISOString());
+  const saved = document.getElementById("startDateSaved");
+  saved.style.display="block"; setTimeout(()=>saved.style.display="none",2000);
+  renderToday();
+  updateDayInfo();
+}
+
+function updateDayInfo(){
+  const el = document.getElementById("currentDayInfo");
+  if(!el) return;
+  const planDay = getActualStudyDay();
+  const {month, dayOfMonth} = getPlanMonthAndDay(planDay);
+  el.textContent = `Today = Plan Day ${planDay} → ${month} Day ${dayOfMonth}`;
+  // Set input to saved date
+  const start = getStudyStartDate();
+  const input = document.getElementById("startDateInput");
+  if(input){
+    const y = start.getFullYear();
+    const m = String(start.getMonth()+1).padStart(2,'0');
+    const d = String(start.getDate()).padStart(2,'0');
+    input.value = `${y}-${m}-${d}`;
+  }
+}
+
 function renderGoals(){
+  updateDayInfo();
   const goals=getGoals();
   const editor=document.getElementById("goalsEditor");
   editor.innerHTML="";
   TASKS.forEach(t=>{
-    const row=document.createElement("div");
-    row.className="goal-row";
-    row.innerHTML=`
-      <span class="goal-icon">${t.icon}</span>
-      <span class="goal-label">${t.label}</span>
-      <input class="goal-input" type="number" min="0.25" max="6" step="0.25"
-        id="goal-input-${t.id}" value="${goals[t.id]||t.defaultTarget}">
-      <span class="goal-unit">hrs</span>
-    `;
+    const row=document.createElement("div");row.className="goal-row";
+    row.innerHTML=`<span class="goal-icon">${t.icon}</span><span class="goal-label">${t.label}</span><input class="goal-input" type="number" min="0.25" max="6" step="0.25" id="goal-input-${t.id}" value="${goals[t.id]||t.defaultTarget}"><span class="goal-unit">hrs</span>`;
     editor.appendChild(row);
   });
   renderGoalsProgress();
@@ -598,23 +967,15 @@ function renderGoals(){
 
 function saveGoals(){
   const goals={};
-  TASKS.forEach(t=>{
-    const val=parseFloat(document.getElementById("goal-input-"+t.id).value)||t.defaultTarget;
-    goals[t.id]=Math.max(0.25,Math.min(6,val));
-  });
+  TASKS.forEach(t=>{const val=parseFloat(document.getElementById("goal-input-"+t.id).value)||t.defaultTarget;goals[t.id]=Math.max(0.25,Math.min(6,val))});
   lsSet("upsc-goals",JSON.stringify(goals));
-  const saved=document.getElementById("goalsSaved");
-  saved.style.display="block";setTimeout(()=>saved.style.display="none",2000);
-  renderToday();
-  renderGoalsProgress();
+  const saved=document.getElementById("goalsSaved");saved.style.display="block";setTimeout(()=>saved.style.display="none",2000);
+  renderToday();renderGoalsProgress();
 }
 
 function renderGoalsProgress(){
-  const goals=getGoals();
-  const prog=document.getElementById("goalsProgress");
-  if(!prog)return;
-  let html="";
-  let totalTarget=0,totalStudied=0;
+  const goals=getGoals();const prog=document.getElementById("goalsProgress");if(!prog)return;
+  let html="",totalTarget=0,totalStudied=0;
   TASKS.forEach(t=>{
     const ts=timerState[t.id]||{elapsed:0,running:false};
     const live=ts.running?ts.elapsed+Math.floor((Date.now()-ts.startedAt)/1000):ts.elapsed;
@@ -622,22 +983,10 @@ function renderGoalsProgress(){
     const pct=Math.min(100,Math.round(live/target*100));
     const color=pct>=100?"#4CAF50":pct>=50?"#FFD54F":"#FF6B1A";
     totalTarget+=target;totalStudied+=Math.min(live,target);
-    html+=`<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 13px;margin-bottom:8px">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-        <span style="font-size:13px">${t.icon} ${t.label}</span>
-        <span style="font-size:12px;color:${color};font-weight:bold">${formatHM(live)} / ${goals[t.id]||t.defaultTarget}h</span>
-      </div>
-      <div class="prog-bar-wrap"><div class="prog-bar" style="width:${pct}%;background:${color}"></div></div>
-      <div style="font-size:10px;color:${color};margin-top:3px">${pct}% complete${pct>=100?" ✓":""}</div>
-    </div>`;
+    html+=`<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 13px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px">${t.icon} ${t.label}</span><span style="font-size:12px;color:${color};font-weight:bold">${formatHM(live)} / ${goals[t.id]||t.defaultTarget}h</span></div><div class="prog-bar-wrap"><div class="prog-bar" style="width:${pct}%;background:${color}"></div></div><div style="font-size:10px;color:${color};margin-top:3px">${pct}%${pct>=100?" ✓":""}</div></div>`;
   });
   const totalPct=Math.round(totalStudied/totalTarget*100);
-  html=`<div style="background:rgba(255,107,26,.1);border:1px solid rgba(255,107,26,.4);border-radius:12px;padding:12px 13px;margin-bottom:10px;text-align:center">
-    <div style="font-size:11px;color:var(--muted);margin-bottom:4px">OVERALL DAY PROGRESS</div>
-    <div style="font-size:26px;font-weight:bold;color:#FF6B1A">${totalPct}%</div>
-    <div style="font-size:11px;color:var(--muted)">${formatHM(totalStudied)} of ${formatHM(totalTarget)} target</div>
-  </div>`+html;
-  prog.innerHTML=html;
+  prog.innerHTML=`<div style="background:rgba(255,107,26,.1);border:1px solid rgba(255,107,26,.4);border-radius:12px;padding:12px 13px;margin-bottom:10px;text-align:center"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">OVERALL DAY PROGRESS</div><div style="font-size:26px;font-weight:bold;color:#FF6B1A">${totalPct}%</div><div style="font-size:11px;color:var(--muted)">${formatHM(totalStudied)} of ${formatHM(totalTarget)} target</div></div>`+html;
 }
 
 // ── CALENDAR ──────────────────────────────────────────────────────────────
@@ -646,25 +995,21 @@ function renderCalendar(){
   document.getElementById("calMonthTitle").textContent=month;
   document.getElementById("calTheme").textContent=THEMES[month]||"";
   const totalDays=getDaysInMonth(month);
-  const curMIdx=getCurrentMonthIdx();
-  const curDay=new Date().getDate();
+  const curMIdx=getCurrentMonthIdx();const curDay=new Date().getDate();
   const monthMap={"June":5,"July":6,"August":7,"September":8,"October":9,"November":10,"December":11,"January":0,"February":1,"March":2,"April":3};
-  const mNum=monthMap[month.split(" ")[0]];
-  const yr=parseInt(month.split(" ")[1]);
-  const firstDay=new Date(yr,mNum,1).getDay();
-  const offset=firstDay===0?6:firstDay-1;
+  const mNum=monthMap[month.split(" ")[0]];const yr=parseInt(month.split(" ")[1]);
+  const firstDay=new Date(yr,mNum,1).getDay();const offset=firstDay===0?6:firstDay-1;
   const grid=document.getElementById("calDays");
   const headers=Array.from(grid.querySelectorAll(".cal-head"));
   grid.innerHTML="";headers.forEach(h=>grid.appendChild(h));
-  for(let i=0;i<offset;i++){const e=document.createElement("div");grid.appendChild(e);}
+  for(let i=0;i<offset;i++){grid.appendChild(document.createElement("div"));}
   for(let d=1;d<=totalDays;d++){
-    const type=getDayType(month,d);
+    const info=getDayInfo(month,d);
     const isToday=curMIdx>=0&&calMonthIdx===curMIdx&&d===curDay;
     const isFuture=curMIdx<0||(calMonthIdx===curMIdx&&d>curDay)||calMonthIdx>curMIdx;
     const cell=document.createElement("div");
-    cell.className="cal-day "+(isToday?"today":type)+(isFuture?" future":"");
-    cell.textContent=d;
-    cell.onclick=()=>showDayDetail(month,d);
+    cell.className="cal-day "+(isToday?"today":info.type)+(isFuture?" future":"");
+    cell.textContent=d;cell.onclick=()=>showDayDetail(month,d);
     grid.appendChild(cell);
   }
 }
@@ -672,36 +1017,18 @@ function renderCalendar(){
 function changeMonth(dir){calMonthIdx=Math.max(0,Math.min(MONTHS.length-1,calMonthIdx+dir));renderCalendar()}
 
 function showDayDetail(month,day){
-  const data=getDayData(month,day);
-  const type=data.type;
-  const typeColor=type==="rest"?"#2E7D32":type==="revision"?"#D4A017":"#FF6B1A";
-  const typeLabel=type==="rest"?"REST DAY":type==="revision"?"REVISION DAY":"STUDY DAY";
-  document.getElementById("detailTitle").innerHTML=`<span>Day ${day} &nbsp;<span style="color:${typeColor};font-size:12px">${typeLabel}</span></span>`;
-
-  // get full topics from TASKS
-  const gs=TASKS.find(t=>t.id==="gs").topics[month]||"See plan";
-  const ee=TASKS.find(t=>t.id==="ee").topics[month]||"See plan";
-  const ssc=TASKS.find(t=>t.id==="ssc").topics[month]||"See plan";
-  const writing=TASKS.find(t=>t.id==="writing").topics[month]||"See plan";
-  const ca=TASKS.find(t=>t.id==="ca").topics[month]||"See plan";
-  const pyq=TASKS.find(t=>t.id==="pyq").topics[month]||"See plan";
-
-  if(type==="rest"){
+  const info=getDayInfo(month,day);
+  const typeColor=info.type==="rest"?"#2E7D32":info.type==="revision"?"#D4A017":"#FF6B1A";
+  const typeLabel=info.type==="rest"?"REST DAY":info.type==="revision"?"REVISION DAY":"STUDY DAY";
+  document.getElementById("detailTitle").innerHTML=`<span style="font-size:13px">${month} — Day ${day} &nbsp;<span style="color:${typeColor};font-size:11px">${typeLabel}</span></span>`;
+  if(info.type==="rest"){
     document.getElementById("detailBody").innerHTML=`<div style="text-align:center;padding:20px;font-size:16px;color:#4CAF50">🛑 REST DAY<br><span style="font-size:12px;color:var(--muted)">No study. Relax & sleep well.</span></div>`;
-  } else if(type==="revision"){
-    document.getElementById("detailBody").innerHTML=`
-      <div class="detail-row"><div class="detail-lbl">📚 GS</div>Revision + PYQ set for this block</div>
-      <div class="detail-row"><div class="detail-lbl">⚡ EE</div>Formula revision + 10 mixed numericals</div>
-      <div class="detail-row"><div class="detail-lbl">🧮 SSC</div>Timed sectional test + error notebook</div>
-      <div class="detail-row" style="border:none"><div class="detail-lbl">✍️ WRITING</div>Revise notes + 2 answers + 1 diagram</div>`;
   } else {
     document.getElementById("detailBody").innerHTML=`
-      <div class="detail-row"><div class="detail-lbl">📰 CURRENT AFFAIRS</div>${ca}</div>
-      <div class="detail-row"><div class="detail-lbl">📚 GS MAIN</div>${gs}</div>
-      <div class="detail-row"><div class="detail-lbl">⚡ EE OPTIONAL</div>${ee}</div>
-      <div class="detail-row"><div class="detail-lbl">✍️ WRITING</div>${writing}</div>
-      <div class="detail-row"><div class="detail-lbl">🧮 SSC / CSAT</div>${ssc}</div>
-      <div class="detail-row" style="border:none"><div class="detail-lbl">📝 PYQ</div>${pyq}</div>`;
+      <div class="detail-row"><div class="detail-lbl">📚 GS / MAIN FOCUS</div>${info.gs}</div>
+      <div class="detail-row"><div class="detail-lbl">⚡ EE OPTIONAL</div>${info.ee}</div>
+      <div class="detail-row"><div class="detail-lbl">🧮 SSC / CSAT</div>${info.ssc}</div>
+      <div class="detail-row" style="border:none"><div class="detail-lbl">✍️ WRITING / REVISION</div>${info.writing}</div>`;
   }
   document.getElementById("overlay").style.display="block";
   document.getElementById("dayDetail").style.display="block";
@@ -716,19 +1043,12 @@ function updateProgressTab(doneCount,pct){
   document.getElementById("progBar").style.width=pct+"%";
 }
 function renderProgress(){
-  const curMIdx=getCurrentMonthIdx();
-  const list=document.getElementById("monthList");
-  list.innerHTML="";
+  const curMIdx=getCurrentMonthIdx();const list=document.getElementById("monthList");list.innerHTML="";
   MONTHS.forEach((month,i)=>{
-    const isPast=curMIdx>=0&&i<curMIdx;
-    const isActive=curMIdx>=0&&i===curMIdx;
-    const item=document.createElement("div");
-    item.className="month-item"+(isActive?" active":"");
+    const isPast=curMIdx>=0&&i<curMIdx;const isActive=curMIdx>=0&&i===curMIdx;
+    const item=document.createElement("div");item.className="month-item"+(isActive?" active":"");
     const circColor=isPast?"#2E7D32":isActive?"#FF6B1A":"rgba(255,255,255,0.1)";
-    item.innerHTML=`
-      <div class="month-circle" style="background:${circColor}">${isPast?"✓":isActive?"▶":i+1}</div>
-      <div style="flex:1"><div class="month-name">${month}</div><div class="month-status">${isPast?"Completed":isActive?"In progress":"Upcoming"}</div></div>
-      ${isActive?`<div style="font-size:11px;color:#FF6B1A;font-weight:bold">Day ${new Date().getDate()}</div>`:""}`;
+    item.innerHTML=`<div class="month-circle" style="background:${circColor}">${isPast?"✓":isActive?"▶":i+1}</div><div style="flex:1"><div class="month-name">${month}</div><div class="month-status">${isPast?"Completed":isActive?"In progress":"Upcoming"}</div></div>${isActive?`<div style="font-size:11px;color:#FF6B1A;font-weight:bold">Day ${new Date().getDate()}</div>`:""}`;
     list.appendChild(item);
   });
 }
@@ -745,24 +1065,18 @@ function showTab(tab,btn){
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────────
+document.addEventListener("visibilitychange",()=>{if(document.hidden)persistTimers()});
+window.addEventListener("pagehide",()=>persistTimers());
+window.addEventListener("beforeunload",()=>persistTimers());
+
 function init(){
   const now=new Date();
   document.getElementById("hdate").textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   document.getElementById("motivation").textContent=MOTIVATIONS[Math.floor(Math.random()*MOTIVATIONS.length)];
   calMonthIdx=Math.max(0,getCurrentMonthIdx());
-  loadTimerState();
-  renderToday();
-  renderCalendar();
-  renderProgress();
+  loadTimerState();renderToday();renderCalendar();renderProgress();
 }
-// Save timer when app goes to background
-document.addEventListener("visibilitychange", () => {
-  if(document.hidden) persistTimers();
-});
-// Save before page unload
-window.addEventListener("pagehide", () => persistTimers());
-window.addEventListener("beforeunload", () => persistTimers());
-
+if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{});}
 init();
 </script>
 </body>
